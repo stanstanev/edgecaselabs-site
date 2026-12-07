@@ -215,6 +215,27 @@ table.mx th,table.mx td{padding:0}
   font-weight:600;border:1px solid rgba(0,0,0,.34);cursor:default;color:#0a0d13}
 .mx-cell.has:hover{outline:2px solid var(--ink);outline-offset:-2px}
 .mx-cell.empty{background:var(--panel-2);color:var(--ink-4)}
+/* not retested on this release: light stripes, the number on a solid patch of its own colour */
+.sum-cell.nt,.mx-cell.nt{background-image:repeating-linear-gradient(135deg,rgba(10,13,19,.38) 0 2px,transparent 2px 7px)}
+.mx-cell .num,.sum-cell .num{padding:1px 5px;border-radius:3px}
+.mx.marking .mx-cell.has{cursor:pointer}
+.mx.editing .mx-cell[data-v]{cursor:text}
+.mx.editing .mx-cell[data-v]:hover{outline:2px solid var(--ink);outline-offset:-2px}
+.mx-cell input{width:100%;height:100%;box-sizing:border-box;border:0;outline:2px solid var(--ink);outline-offset:-2px;
+  background:var(--ground);color:var(--ink);font:inherit;text-align:center;padding:0;margin:0}
+.mx-cell input.bad{outline-color:var(--k-red);color:var(--k-red)}
+#mx-edit[aria-pressed="true"]{background:var(--raised);color:var(--ink);border-color:var(--thresh)}
+.mx-vhead.chg>div{color:var(--ink-3)}
+.mx-chg{width:64px;min-width:64px;height:28px;line-height:28px;text-align:center;vertical-align:middle;
+  font-family:var(--f-mono);font-size:14px;font-weight:600;color:var(--ink-3)}
+.mx-chg.up{color:var(--thresh)} .mx-chg.down{color:var(--k-red,#f83f3f)}
+.mx-avg .mx-chg{height:32px;line-height:32px;font-size:16px;font-weight:700;padding-top:0 !important}
+.legend-line .nt-sw{display:inline-block;width:26px;height:14px;vertical-align:middle;margin-right:10px;
+  border:1px solid rgba(0,0,0,.34);background-image:repeating-linear-gradient(135deg,rgba(10,13,19,.38) 0 2px,transparent 2px 7px)}
+.legend-line .chg-sw{display:inline-block;width:26px;height:auto;vertical-align:baseline;border:0;margin-right:10px;font-style:normal;font-family:var(--f-mono);
+  font-weight:600;font-size:12.5px;color:var(--thresh);text-align:center}
+#mx-mark[aria-pressed="true"]{background:var(--raised);color:var(--ink);border-color:var(--thresh)}
+#mx-mark-msg{font-family:var(--f-mono);font-size:11.5px;color:var(--ink-3);margin-right:10px}
 .mx-tgt{width:64px;min-width:64px;height:28px;line-height:28px;text-align:center;
   vertical-align:middle;font-family:var(--f-mono);font-size:15px;background:var(--panel-2);
   color:var(--ink-3);border:1px solid rgba(0,0,0,.34)}
@@ -459,7 +480,7 @@ table.mx th,table.mx td{padding:0}
       <div><h2>The full survey</h2>
         <p>Every criterion, every release. Hover a cell for what it measures and what changed; click a row for its full history.
            <b id="mx-thresh-note"></b></p></div>
-      <button class="mini" id="dl-matrix">&#8595; Download PNG</button>
+      <div><button class="mini" id="dl-matrix">&#8595; Download PNG</button></div>
     </div>
     <div class="mx-scroll"><table class="mx" id="tbl-matrix"></table></div>
     <div class="keywrap" id="key-matrix"></div>
@@ -527,7 +548,7 @@ table.mx th,table.mx td{padding:0}
 </div><img id="po-img" alt="Shareable chart"></div>
 
 <script>
-const DATA = {"forkAt":"12.3.x","band":[8.5,9.0],"now":{"date":"2026-09-17","build":"14.3.9"},"versions":[{"id":"10-69-25-2","label":"10.69.25.2","date":"2023-01-16","default":true,"track":"shared"},{"id":"11-3-6","label":"11.3.6","date":"2023-04-08","default":true,"track":"shared"},{"id":"11-4-2","label":"11.4.2","date":"2023-05-26","default":false,"track":"shared"},{"id":"11-4-4","label":"11.4.4","date":"2023-06-19","default":true,"track":"shared"},{"id":"12-2-1","label":"12.2.1","date":"2024-02-18","default":false,"track":"shared"},{"id":"12-3-x","label":"12.3.x","date":"2024-03-12","default":true,"track":"shared"},{"id":"13-2-x","label":"13.2.x","date":"2024-11-30","default":true,"track":"hw4"},{"id":"12-6-x","label":"12.6.x","date":"2024-12-30","default":false,"track":"hw3"},{"id":"14-2-x","label":"14.2.x","date":"2025-11-21","default":true,"track":"hw4"},{"id":"14-3-x","label":"14.3.x","date":"2026-04-07","default":true,"track":"hw4"}],"categories":[{"id":"comfort","name":"COMFORT","short":"Comfort","count":8},{"id":"common","name":"COMMON SAFETY CRITICAL","short":"Common Safety-Critical","count":6},{"id":"rare","name":"LESS FREQUENT SAFETY CRITICAL","short":"Less Frequent Safety-Critical","count":5},{"id":"law","name":"FOLLOW THE LAW","short":"Follow the Law","count":6},{"id":"robotaxi","name":"ROBOTAXI SPECIFIC","short":"Robotaxi-Specific","count":5},{"id":"misc","name":"MISC.","short":"Miscellaneous","count":4}],"features":[{"id":"smooth-right-left-turns","name":"Smooth right/left turns","cat":"comfort","weight":5.0,"thresh":9.0,"desc":"A turn should be completed in a single swoop without any hesitation (hesitation is observed with the wheel jerking back and forth during a turn)","scores":{"10-69-25-2":7.0,"11-3-6":8.0,"11-4-2":8.0,"11-4-4":8.0,"12-2-1":10.0,"12-3-x":10.0,"13-2-x":10.0,"12-6-x":9.0,"14-2-x":10.0,"14-3-x":10.0},"flags":{"robotaxi":true,"disengage":false,"critical":false},"order":1},{"id":"smooth-hairpin-turns","name":"Smooth hairpin turns","cat":"comfort","weight":3.0,"thresh":9.0,"desc":"A hairpin turn occurs mostly at highway on-ramps/off-rams and should be smooth circular path following the inside lane markings, no hard braking to adjust speed","scores":{"10-69-25-2":3.0,"11-3-6":8.0,"11-4-2":8.0,"11-4-4":8.0,"12-2-1":10.0,"12-3-x":10.0,"13-2-x":10.0,"12-6-x":9.0,"14-2-x":10.0,"14-3-x":10.0},"flags":{"robotaxi":true,"disengage":false,"critical":false},"order":2},{"id":"smooth-and-prompt-lane-changes","name":"Smooth and prompt lane changes","cat":"comfort","weight":5.0,"thresh":9.0,"desc":"FSD should initiate a turn signal when adjacent lane is open and start moving over immediately with a gradual drift (instead of robotic jerk)","scores":{"10-69-25-2":3.0,"11-3-6":9.0,"11-4-2":9.0,"11-4-4":9.0,"12-2-1":9.0,"12-3-x":9.0,"13-2-x":10.0,"12-6-x":9.0,"14-2-x":9.5,"14-3-x":9.5},"flags":{"robotaxi":true,"disengage":false,"critical":false},"order":3},{"id":"lane-change-in-moderate-traffic","name":"Lane change in moderate traffic","cat":"comfort","weight":5.0,"thresh":9.0,"desc":"Moderate traffic on highway is roughly 15-40mph, FSD usually needs to either speed up or slow down to find a gap between cars and then intiate turn signal and complete lane change","scores":{"10-69-25-2":3.0,"11-3-6":8.0,"11-4-2":8.0,"11-4-4":9.0,"12-2-1":9.0,"12-3-x":9.0,"13-2-x":10.0,"12-6-x":9.0,"14-2-x":9.5,"14-3-x":9.5},"flags":{"robotaxi":true,"disengage":false,"critical":false},"order":4},{"id":"lane-change-in-heavy-bumper-to-bumper-traffic","name":"Lane change in heavy (bumper to bumper) traffic","cat":"comfort","weight":3.0,"thresh":8.0,"desc":"Heavy traffic is 0 to 15mph, FSD usually needs to stop and wait until gap forms or, in really heavy traffic, needs to initiate a turn signal for adjacent lane to create space","scores":{"10-69-25-2":1.0,"11-3-6":5.0,"11-4-2":6.0,"11-4-4":7.0,"12-2-1":8.0,"12-3-x":8.0,"13-2-x":9.0,"12-6-x":9.0,"14-2-x":9.0,"14-3-x":9.0},"flags":{"robotaxi":true,"disengage":true,"critical":false},"order":5},{"id":"comfortable-stopping-accelerating","name":"Comfortable stopping/accelerating","cat":"comfort","weight":5.0,"thresh":8.0,"desc":"FSD should have a consistent slow down and acceleration curve from coasting to 0 speed and 0 to coasting. No abrupt stops at yellow lights.","scores":{"10-69-25-2":7.0,"11-3-6":8.0,"11-4-2":8.0,"11-4-4":8.0,"12-2-1":7.0,"12-3-x":7.0,"13-2-x":9.0,"12-6-x":8.0,"14-2-x":9.0,"14-3-x":8.5},"flags":{"robotaxi":true,"disengage":false,"critical":false},"order":6},{"id":"merging-into-highway-w-heavy-traffic","name":"Merging into highway w/ heavy traffic","cat":"comfort","weight":5.0,"thresh":9.0,"desc":"FSD should find the earliest gap in cars to merge with traffic. Only in bumper-to-bumper traffic it should proceed slowly all the way to the end of the merge lane.","scores":{"10-69-25-2":6.0,"11-3-6":6.0,"11-4-2":7.0,"11-4-4":8.0,"12-2-1":8.0,"12-3-x":8.0,"13-2-x":9.0,"12-6-x":9.0,"14-2-x":9.0,"14-3-x":9.0},"flags":{"robotaxi":true,"disengage":true,"critical":true},"order":7},{"id":"slow-down-smooth-over-speed-bump-or-dips","name":"Slow down/smooth over speed bump or dips","cat":"comfort","weight":5.0,"thresh":9.0,"desc":"FSD should slow down to the appropriate speed for type of speed bump (NOTE: some speed bumps require to slow down to 5 MPH, others to 25)","scores":{"10-69-25-2":5.0,"11-3-6":5.0,"11-4-2":5.0,"11-4-4":5.0,"12-2-1":9.0,"12-3-x":9.0,"13-2-x":9.0,"12-6-x":9.0,"14-2-x":9.0,"14-3-x":9.0},"flags":{"robotaxi":true,"disengage":true,"critical":false},"order":8},{"id":"consistent-unprotected-left-turns","name":"Consistent unprotected left turns","cat":"common","weight":5.0,"thresh":8.0,"desc":"Unprotected left turn can be at traffic light started from the middle of the intersection in the leftmost lane, or non-traffic light intersection \"Chuck Cook style\". In both scenarios FSD should not get stuck in the middle of the road impeding cross traffic","scores":{"10-69-25-2":6.0,"11-3-6":6.0,"11-4-2":6.0,"11-4-4":6.0,"12-2-1":6.0,"12-3-x":7.0,"13-2-x":7.0,"12-6-x":7.0,"14-2-x":7.0,"14-3-x":7.0},"flags":{"robotaxi":true,"disengage":true,"critical":true},"order":9},{"id":"consistent-right-turn-on-red","name":"Consistent right turn on red","cat":"common","weight":5.0,"thresh":9.0,"desc":"When at an intersection and we have a red light, FSD should yield to cross traffic, opposing traffic with left turn on green arrow, and proceed to turn on red only when safe","scores":{"10-69-25-2":6.0,"11-3-6":6.0,"11-4-2":6.0,"11-4-4":6.0,"12-2-1":7.0,"12-3-x":8.0,"13-2-x":7.0,"12-6-x":7.0,"14-2-x":8.0,"14-3-x":8.0},"flags":{"robotaxi":true,"disengage":true,"critical":true},"order":10},{"id":"operation-in-rain-inclement-weather","name":"Operation in rain/inclement weather","cat":"common","weight":5.0,"thresh":9.0,"desc":"Once FSD is engaged, the software should allow driver to keep FSD enabled throughout the entire trip whether its light or heavy rain","scores":{"10-69-25-2":2.0,"11-3-6":7.0,"11-4-2":7.0,"11-4-4":7.0,"12-2-1":7.0,"12-3-x":7.0,"13-2-x":8.0,"12-6-x":7.0,"14-2-x":9.0,"14-3-x":9.0},"flags":{"robotaxi":true,"disengage":true,"critical":false},"order":11},{"id":"merging-cars-into-our-lane-on-highway","name":"Merging cars into our lane on highway","cat":"common","weight":5.0,"thresh":9.0,"desc":"This occurs usually on highway when we are in the righmost lane and cars are merging into our lane from on-ramp, FSD should adjust speed to allow the merging car to go in front or behind us","scores":{"10-69-25-2":7.0,"11-3-6":7.0,"11-4-2":7.0,"11-4-4":7.0,"12-2-1":7.0,"12-3-x":7.0,"13-2-x":8.0,"12-6-x":8.0,"14-2-x":9.0,"14-3-x":9.0},"flags":{"robotaxi":true,"disengage":true,"critical":true},"order":12},{"id":"timely-reaction-to-slowing-traffic-on-highway","name":"Timely reaction to slowing traffic on highway","cat":"common","weight":5.0,"thresh":9.0,"desc":"Often highway traffic slows suddenly in the distance (eg from cruising speed of 65 to 15 or even 0). FSD needs to look ahead and start slowing down gradually instead of waiting to slam on breaks last second. Similarly if our lane is empty but adjacent lane has a line of cars that have stopped, we need to reduce our speed to a safe speed (eg 15mph) in case anyone cuts in front of us","scores":{"10-69-25-2":5.0,"11-3-6":7.0,"11-4-2":7.0,"11-4-4":7.0,"12-2-1":7.0,"12-3-x":7.0,"13-2-x":7.0,"12-6-x":7.0,"14-2-x":8.0,"14-3-x":8.0},"flags":{"robotaxi":true,"disengage":true,"critical":true},"order":13},{"id":"roundabouts","name":"Roundabouts","cat":"common","weight":5.0,"thresh":8.0,"desc":"FSD should complete a roundabout safely from the lane it was initiated and should yield to any cars that were in the roundabout ahead of it before proceeding","scores":{"10-69-25-2":4.0,"11-3-6":4.0,"11-4-2":4.0,"11-4-4":4.0,"12-2-1":8.0,"12-3-x":8.0,"13-2-x":8.0,"12-6-x":8.0,"14-2-x":9.0,"14-3-x":9.0},"flags":{"robotaxi":true,"disengage":true,"critical":true},"order":14},{"id":"traffic-cop-hand-signal-navigation","name":"Traffic cop/hand signal navigation","cat":"rare","weight":3.0,"thresh":8.0,"desc":"FSD should recognize the hand signals from traffic police officer and proceed only when allowed with gesture","scores":{"10-69-25-2":1.0,"11-3-6":1.0,"11-4-2":1.0,"11-4-4":1.0,"12-2-1":1.0,"12-3-x":1.0,"13-2-x":1.0,"12-6-x":1.0,"14-2-x":6.0,"14-3-x":6.0},"flags":{"robotaxi":true,"disengage":true,"critical":true},"order":15},{"id":"stopped-school-bus-surveyed-from-public","name":"Stopped school bus (surveyed from public)","cat":"rare","weight":3.0,"thresh":10.0,"desc":"FSD should stop and wait for school bus that has flashing red lights and/or STOP sign activated","scores":{"10-69-25-2":2.0,"11-3-6":2.0,"11-4-2":2.0,"11-4-4":2.0,"12-2-1":2.0,"12-3-x":2.0,"13-2-x":6.0,"12-6-x":2.0,"14-2-x":8.0,"14-3-x":8.0},"flags":{"robotaxi":true,"disengage":true,"critical":true},"order":16},{"id":"navigate-through-construction-zone-coned-lanes","name":"Navigate through construction zone/coned lanes","cat":"rare","weight":5.0,"thresh":9.0,"desc":"FSD should slow down to 10-20MPH in city construction zones and move over promptly if lane has been coned off. Also must navigate smoothly through coned lanes","scores":{"10-69-25-2":3.0,"11-3-6":3.0,"11-4-2":3.0,"11-4-4":3.0,"12-2-1":7.0,"12-3-x":7.0,"13-2-x":7.0,"12-6-x":7.0,"14-2-x":9.0,"14-3-x":9.0},"flags":{"robotaxi":true,"disengage":true,"critical":true},"order":17},{"id":"avoid-debris-hazards-on-road","name":"Avoid debris/hazards on road","cat":"rare","weight":5.0,"thresh":9.0,"desc":"FSD should avoid debris (eg garbage, tree branch, boxes, protruding hazards, etc) by swerving away from them but maintaining lane when possible","scores":{"10-69-25-2":1.0,"11-3-6":3.0,"11-4-2":4.0,"11-4-4":4.0,"12-2-1":4.0,"12-3-x":4.0,"13-2-x":6.0,"12-6-x":4.0,"14-2-x":7.0,"14-3-x":7.0},"flags":{"robotaxi":true,"disengage":true,"critical":false},"order":18},{"id":"understanding-special-road-signs","name":"Understanding special road signs","cat":"rare","weight":3.0,"thresh":8.0,"desc":"FSD should be able to read special/unique or temporary construction road signs","scores":{"10-69-25-2":1.0,"11-3-6":1.0,"11-4-2":1.0,"11-4-4":1.0,"12-2-1":1.0,"12-3-x":1.0,"13-2-x":1.0,"12-6-x":1.0,"14-2-x":1.0,"14-3-x":1.0},"flags":{"robotaxi":true,"disengage":true,"critical":false},"order":19},{"id":"pull-over-for-emergency-vehicles","name":"Pull over for emergency vehicles","cat":"law","weight":5.0,"thresh":9.0,"desc":"FSD should pull over to the right most lane (or stop) when police car, ambulance, fire truck have active emergency lights and sirens","scores":{"10-69-25-2":1.0,"11-3-6":1.0,"11-4-2":1.0,"11-4-4":1.0,"12-2-1":1.0,"12-3-x":1.0,"13-2-x":5.0,"12-6-x":1.0,"14-2-x":8.0,"14-3-x":8.0},"flags":{"robotaxi":true,"disengage":true,"critical":true},"order":20},{"id":"detect-proper-posted-speed-limits","name":"Detect proper posted speed limits","cat":"law","weight":5.0,"thresh":8.0,"desc":"Proper speed limits should be set based on signs or type of road. Also there should be a prompt transition of speed limit from city to highway road, usually occuring on an on-ramp","scores":{"10-69-25-2":6.0,"11-3-6":6.0,"11-4-2":7.0,"11-4-4":7.0,"12-2-1":7.0,"12-3-x":7.0,"13-2-x":7.0,"12-6-x":7.0,"14-2-x":7.0,"14-3-x":7.0},"flags":{"robotaxi":true,"disengage":false,"critical":false},"order":21},{"id":"proper-behavior-at-flashing-red-lights","name":"Proper behavior at flashing red lights","cat":"law","weight":5.0,"thresh":10.0,"desc":"FSD should stop at a flashing red (usually a crosswalk or inoperable traffic light) and proceed when safe","scores":{"10-69-25-2":5.0,"11-3-6":5.0,"11-4-2":5.0,"11-4-4":5.0,"12-2-1":2.0,"12-3-x":2.0,"13-2-x":9.0,"12-6-x":2.0,"14-2-x":9.0,"14-3-x":9.0},"flags":{"robotaxi":true,"disengage":true,"critical":true},"order":22},{"id":"proper-behavior-at-yield-signs","name":"Proper behavior at yield signs","cat":"law","weight":5.0,"thresh":9.0,"desc":"FSD should only stop at yield sign when yielding to other traffic, otherwise if clear should keep moving","scores":{"10-69-25-2":3.0,"11-3-6":3.0,"11-4-2":3.0,"11-4-4":3.0,"12-2-1":7.0,"12-3-x":7.0,"13-2-x":7.0,"12-6-x":7.0,"14-2-x":8.0,"14-3-x":8.0},"flags":{"robotaxi":true,"disengage":true,"critical":false},"order":23},{"id":"keep-clear-lane-traffic-and-railroad-tracks","name":"Keep Clear (lane traffic and railroad tracks)","cat":"law","weight":5.0,"thresh":8.0,"desc":"FSD should obey keep clear road markings and not block traffic in intersections","scores":{"10-69-25-2":1.0,"11-3-6":1.0,"11-4-2":1.0,"11-4-4":1.0,"12-2-1":7.0,"12-3-x":7.0,"13-2-x":7.0,"12-6-x":7.0,"14-2-x":8.0,"14-3-x":8.0},"flags":{"robotaxi":true,"disengage":true,"critical":false},"order":24},{"id":"proper-turn-signaling","name":"Proper turn signaling","cat":"law","weight":2.0,"thresh":8.0,"desc":"FSD needs to signal when making a turn, changing lanes, and merging into highway. It should not signal at any other times (especially not signal opposite of actual intent to confuse other drivers)","scores":{"10-69-25-2":5.0,"11-3-6":7.0,"11-4-2":7.0,"11-4-4":7.0,"12-2-1":8.0,"12-3-x":8.0,"13-2-x":9.0,"12-6-x":8.0,"14-2-x":9.0,"14-3-x":9.0},"flags":{"robotaxi":true,"disengage":false,"critical":false},"order":25},{"id":"proper-lane-planning-selection-for-navigation","name":"Proper lane planning/selection for navigation","cat":"robotaxi","weight":3.0,"thresh":8.0,"desc":"FSD should plan ahead and choose a proper turn lane in advance. (eg If a left turn with two turning lanes is immediately followed by a right turn, it needs to choose the rightmost left turn lane)","scores":{"10-69-25-2":3.0,"11-3-6":5.0,"11-4-2":5.0,"11-4-4":5.0,"12-2-1":7.0,"12-3-x":7.0,"13-2-x":7.0,"12-6-x":7.0,"14-2-x":7.0,"14-3-x":7.0},"flags":{"robotaxi":true,"disengage":true,"critical":false},"order":26},{"id":"u-turns","name":"U-turns","cat":"robotaxi","weight":5.0,"thresh":8.0,"desc":"FSD should complete u-turns from left-most lane when permitted","scores":{"10-69-25-2":1.0,"11-3-6":1.0,"11-4-2":1.0,"11-4-4":1.0,"12-2-1":7.0,"12-3-x":7.0,"13-2-x":8.0,"12-6-x":7.0,"14-2-x":9.0,"14-3-x":9.0},"flags":{"robotaxi":true,"disengage":true,"critical":false},"order":27},{"id":"reverse","name":"Reverse","cat":"robotaxi","weight":5.0,"thresh":10.0,"desc":"FSD should be able to reverse to get out of a stuck situation or reverse out of a parking spot","scores":{"10-69-25-2":1.0,"11-3-6":1.0,"11-4-2":1.0,"11-4-4":1.0,"12-2-1":1.0,"12-3-x":1.0,"13-2-x":6.0,"12-6-x":1.0,"14-2-x":8.0,"14-3-x":8.0},"flags":{"robotaxi":true,"disengage":true,"critical":false},"order":28},{"id":"navigating-through-parking-lots","name":"Navigating through parking lots","cat":"robotaxi","weight":3.0,"thresh":8.0,"desc":"FSD should be able to navigate through a parking lot to the front of an establishment","scores":{"10-69-25-2":1.0,"11-3-6":1.0,"11-4-2":1.0,"11-4-4":1.0,"12-2-1":6.0,"12-3-x":6.0,"13-2-x":7.0,"12-6-x":6.0,"14-2-x":8.0,"14-3-x":8.0},"flags":{"robotaxi":true,"disengage":true,"critical":false},"order":29},{"id":"parking","name":"Parking","cat":"robotaxi","weight":5.0,"thresh":8.0,"desc":"FSD should be able to find a parking spot and park","scores":{"10-69-25-2":1.0,"11-3-6":1.0,"11-4-2":1.0,"11-4-4":1.0,"12-2-1":4.0,"12-3-x":4.0,"13-2-x":5.0,"12-6-x":4.0,"14-2-x":7.0,"14-3-x":7.0},"flags":{"robotaxi":false,"disengage":true,"critical":false},"order":30},{"id":"quick-reaction-to-blocked-lanes-ahead","name":"Quick reaction to blocked lanes ahead","cat":"misc","weight":2.0,"thresh":9.0,"desc":"As soon as FSD can see a stopped car or blocked lane in path it should react prompty to change lanes instead of waiting until it's right behind the stopped vehicle to make the move","scores":{"10-69-25-2":3.0,"11-3-6":3.0,"11-4-2":5.0,"11-4-4":6.0,"12-2-1":8.0,"12-3-x":8.0,"13-2-x":8.0,"12-6-x":8.0,"14-2-x":9.0,"14-3-x":9.0},"flags":{"robotaxi":false,"disengage":false,"critical":false},"order":31},{"id":"proper-speed-for-traffic-flow-and-auto-speed-con","name":"Proper speed for traffic flow and auto speed control","cat":"misc","weight":3.0,"thresh":9.0,"desc":"FSD should keep safe distance behind lead car and should speed up with flow of traffic (ie not too slow so that large distance develops with lead car)","scores":{"10-69-25-2":6.0,"11-3-6":9.0,"11-4-2":8.0,"11-4-4":8.0,"12-2-1":8.0,"12-3-x":7.0,"13-2-x":9.0,"12-6-x":8.0,"14-2-x":9.0,"14-3-x":8.5},"flags":{"robotaxi":true,"disengage":false,"critical":false},"order":32},{"id":"avoid-potholes","name":"Avoid potholes","cat":"misc","weight":2.0,"thresh":7.0,"desc":"FSD should avoid potholes by swerving away from them but maintaining lane when possible","scores":{"10-69-25-2":1.0,"11-3-6":1.0,"11-4-2":1.0,"11-4-4":1.0,"12-2-1":1.0,"12-3-x":1.0,"13-2-x":1.0,"12-6-x":1.0,"14-2-x":3.0,"14-3-x":3.0},"flags":{"robotaxi":true,"disengage":true,"critical":false},"order":33},{"id":"avoid-coasting-in-blind-spots","name":"Avoid coasting in blind spots","cat":"misc","weight":1.0,"thresh":8.0,"desc":"FSD should not change lanes directly into the blind spots of another car unless necessary, and should not coast continuosly in the blind spot of another car","scores":{"10-69-25-2":1.0,"11-3-6":1.0,"11-4-2":1.0,"11-4-4":1.0,"12-2-1":1.0,"12-3-x":1.0,"13-2-x":1.0,"12-6-x":1.0,"14-2-x":1.0,"14-3-x":1.0},"flags":{"robotaxi":false,"disengage":false,"critical":false},"order":34},{"id":"intervention-free-drives-pressing-accelerator","name":"Intervention free drives (pressing accelerator)","cat":"general","weight":10.0,"thresh":9.0,"desc":"","scores":{"10-69-25-2":3.0,"11-3-6":3.0,"11-4-2":5.0,"11-4-4":5.0,"12-2-1":7.0,"12-3-x":7.0,"13-2-x":8.0,"12-6-x":7.0,"14-2-x":8.5,"14-3-x":8.5},"flags":{"robotaxi":false,"disengage":false,"critical":false},"order":35},{"id":"general-frequency-of-disengagements","name":"General frequency of disengagements","cat":"general","weight":10.0,"thresh":9.0,"desc":"","scores":{"10-69-25-2":6.0,"11-3-6":6.0,"11-4-2":7.0,"11-4-4":7.0,"12-2-1":8.0,"12-3-x":8.0,"13-2-x":9.0,"12-6-x":8.0,"14-2-x":9.5,"14-3-x":9.5},"flags":{"robotaxi":false,"disengage":false,"critical":false},"order":36}],"events":[{"date":"2024-04-01","who":"EXAMPLE - replace me","kind":"claim","url":"","claim":"Paste a real quote here with the date it was posted. Delete these two examples once you have added your own."},{"date":"2025-06-01","who":"EXAMPLE - replace me","kind":"claim","url":"","claim":"A second example. Set kind to 'claim' for a prediction you want checked against the data, or 'event' for something that actually happened."},{"date":"2024-12-16","who":"Hardware split","kind":"event","url":"","claim":"HW4 cars move to FSD v13. HW3 cars stay on the 12.6 branch - the two hardware generations stop sharing a build here."}],"posts":[],"releases":[{"version":"9.0","date":"2021-07-10","approx":false,"branch":"HW3","note":"First public FSD Beta","public":true},{"version":"9.1","date":"2021-07-31","approx":false,"branch":"HW3","note":"","public":true},{"version":"9.2","date":"2021-08-15","approx":false,"branch":"HW3","note":"","public":true},{"version":"10.0","date":"2021-09-11","approx":false,"branch":"HW3","note":"","public":true},{"version":"10.1","date":"2021-09-27","approx":false,"branch":"HW3","note":"","public":true},{"version":"10.2","date":"2021-10-11","approx":false,"branch":"HW3","note":"","public":true},{"version":"10.3","date":"2021-10-24","approx":false,"branch":"HW3","note":"Pulled and re-released after regressions","public":true},{"version":"10.4","date":"2021-11-06","approx":false,"branch":"HW3","note":"","public":true},{"version":"10.5","date":"2021-11-21","approx":false,"branch":"HW3","note":"","public":true},{"version":"10.6","date":"2021-12-04","approx":false,"branch":"HW3","note":"","public":true},{"version":"10.7","date":"2021-12-19","approx":false,"branch":"HW3","note":"","public":true},{"version":"10.8","date":"2021-12-23","approx":false,"branch":"HW3","note":"","public":true},{"version":"10.9","date":"2022-01-16","approx":false,"branch":"HW3","note":"","public":true},{"version":"10.10","date":"2022-02-01","approx":false,"branch":"HW3","note":"","public":true},{"version":"10.12","date":"2022-05-18","approx":false,"branch":"HW3","note":"","public":true},{"version":"10.13","date":"2022-07-18","approx":false,"branch":"HW3","note":"","public":true},{"version":"10.69","date":"2022-08-21","approx":false,"branch":"HW3","note":"Single-stack city driving","public":true},{"version":"10.69.2","date":"2022-09-11","approx":false,"branch":"HW3","note":"","public":true},{"version":"11","date":"2022-11-12","approx":false,"branch":"HW3","note":"Single stack extended to highway","public":true},{"version":"10.69.25","date":"2022-12-19","approx":false,"branch":"HW3","note":"","public":true},{"version":"10.69.25.2","date":"2023-01-16","approx":false,"branch":"HW3","note":"","public":true},{"version":"11.3","date":"2023-02-14","approx":false,"branch":"HW3","note":"","public":true},{"version":"11.3.1","date":"2023-03-07","approx":false,"branch":"HW3","note":"","public":true},{"version":"11.3.2","date":"2023-03-19","approx":false,"branch":"HW3","note":"","public":true},{"version":"11.3.3","date":"2023-03-24","approx":false,"branch":"HW3","note":"","public":true},{"version":"11.3.4","date":"2023-03-31","approx":false,"branch":"HW3","note":"","public":true},{"version":"11.3.5","date":"2023-04-01","approx":false,"branch":"HW3","note":"","public":true},{"version":"11.3.6","date":"2023-04-08","approx":false,"branch":"HW3","note":"","public":true},{"version":"11.4","date":"2023-04-17","approx":false,"branch":"HW3","note":"","public":true},{"version":"11.4.1","date":"2023-05-10","approx":false,"branch":"HW3","note":"","public":true},{"version":"11.4.2","date":"2023-05-26","approx":false,"branch":"HW3","note":"","public":true},{"version":"11.4.3","date":"2023-06-09","approx":false,"branch":"HW3","note":"","public":true},{"version":"11.4.4","date":"2023-06-19","approx":false,"branch":"HW3","note":"","public":true},{"version":"11.4.5","date":"2023-07-08","approx":false,"branch":"HW3","note":"","public":true},{"version":"11.4.6","date":"2023-07-21","approx":false,"branch":"HW3","note":"","public":true},{"version":"11.4.7","date":"2023-08-24","approx":false,"branch":"HW3","note":"","public":true},{"version":"12","date":"2023-11-24","approx":false,"branch":"both","note":"End-to-end neural net replaces explicit code","public":false},{"version":"12.1","date":"2023-12-24","approx":false,"branch":"both","note":"","public":false},{"version":"12.1.1","date":"2024-01-12","approx":false,"branch":"both","note":"","public":false},{"version":"12.1.2","date":"2024-01-21","approx":false,"branch":"both","note":"","public":true},{"version":"12.2","date":"2024-02-09","approx":false,"branch":"both","note":"","public":true},{"version":"12.2.1","date":"2024-02-18","approx":false,"branch":"both","note":"","public":true},{"version":"12.3","date":"2024-03-12","approx":false,"branch":"both","note":"First branded FSD (Supervised)","public":true},{"version":"12.3.1","date":"2024-03-24","approx":false,"branch":"both","note":"","public":true},{"version":"12.3.2","date":"2024-03-26","approx":false,"branch":"both","note":"","public":true},{"version":"12.3.2.1","date":"2024-03-27","approx":false,"branch":"both","note":"","public":true},{"version":"12.3.3","date":"2024-03-30","approx":false,"branch":"both","note":"","public":true},{"version":"12.3.4","date":"2024-04-10","approx":false,"branch":"both","note":"","public":true},{"version":"12.3.5","date":"2024-04-19","approx":false,"branch":"both","note":"","public":true},{"version":"12.3.6","date":"2024-04-28","approx":false,"branch":"both","note":"","public":true},{"version":"12.5.5","date":"2024-09-30","approx":false,"branch":"HW3","note":"","public":true},{"version":"13.2","date":"2024-11-30","approx":false,"branch":"HW4","note":"HW4 only","public":true},{"version":"12.5.6.4","date":"2024-12-03","approx":false,"branch":"HW3","note":"","public":true},{"version":"13.2.1","date":"2024-12-15","approx":false,"branch":"HW4","note":"","public":true},{"version":"13.2.2","date":"2024-12-21","approx":false,"branch":"HW4","note":"","public":true},{"version":"13.2.2.1","date":"2024-12-23","approx":false,"branch":"HW4","note":"","public":true},{"version":"12.6","date":"2024-12-30","approx":false,"branch":"HW3","note":"HW3 branch - HW4 cars move to 13.x here","public":true},{"version":"12.6.1","date":"2025-01-11","approx":false,"branch":"HW3","note":"","public":true},{"version":"12.6.2","date":"2025-01-22","approx":false,"branch":"HW3","note":"","public":true},{"version":"13.2.6","date":"2025-01-31","approx":false,"branch":"HW4","note":"","public":true},{"version":"12.6.3","date":"2025-02-08","approx":false,"branch":"HW3","note":"","public":true},{"version":"13.2.7","date":"2025-02-08","approx":false,"branch":"HW4","note":"","public":true},{"version":"12.6.4","date":"2025-02-27","approx":false,"branch":"HW3","note":"","public":true},{"version":"13.2.8","date":"2025-02-27","approx":false,"branch":"HW4","note":"","public":true},{"version":"13.2.9","date":"2025-08-28","approx":false,"branch":"HW4","note":"","public":true},{"version":"14.1","date":"2025-10-07","approx":false,"branch":"HW4","note":"","public":true},{"version":"14.1.1","date":"2025-10-12","approx":false,"branch":"HW4","note":"","public":true},{"version":"14.1.2","date":"2025-10-16","approx":false,"branch":"HW4","note":"","public":true},{"version":"14.1.3","date":"2025-10-20","approx":false,"branch":"HW4","note":"","public":true},{"version":"14.1.4","date":"2025-10-25","approx":false,"branch":"HW4","note":"","public":true},{"version":"14.1.5","date":"2025-11-03","approx":false,"branch":"HW4","note":"","public":true},{"version":"14.1.7","date":"2025-11-12","approx":false,"branch":"HW4","note":"","public":true},{"version":"14.2","date":"2025-11-21","approx":false,"branch":"HW4","note":"","public":true},{"version":"14.2.1","date":"2025-11-27","approx":false,"branch":"HW4","note":"","public":true},{"version":"14.2.1.25","date":"2025-12-13","approx":false,"branch":"HW4","note":"","public":true},{"version":"14.2.2","date":"2025-12-22","approx":false,"branch":"HW4","note":"","public":true},{"version":"14.2.2.1","date":"2025-12-24","approx":false,"branch":"HW4","note":"","public":true},{"version":"14.2.2.2","date":"2025-12-29","approx":false,"branch":"HW4","note":"","public":true},{"version":"14.2.2.3","date":"2026-01-13","approx":false,"branch":"HW4","note":"","public":true},{"version":"14.2.2.4","date":"2026-01-24","approx":false,"branch":"HW4","note":"","public":true},{"version":"14.2.2.5","date":"2026-02-15","approx":false,"branch":"HW4","note":"","public":true},{"version":"14.3","date":"2026-04-07","approx":false,"branch":"HW4","note":"","public":true},{"version":"14.3.1","date":"2026-04-14","approx":false,"branch":"HW4","note":"","public":true},{"version":"14.3.2","date":"2026-04-22","approx":false,"branch":"HW4","note":"","public":true},{"version":"14.3.3","date":"2026-05-17","approx":false,"branch":"HW4","note":"","public":true},{"version":"14.3.4","date":"2026-06-11","approx":false,"branch":"HW4","note":"","public":true},{"version":"14.3.5","date":"2026-07-13","approx":false,"branch":"HW4","note":"","public":true},{"version":"14.3.6","date":"2026-07-21","approx":false,"branch":"HW4","note":"","public":true},{"version":"14.3.7","date":"2026-08-01","approx":false,"branch":"HW4","note":"","public":true},{"version":"14.1 Lite","date":"2026-08-26","approx":false,"branch":"HW3","note":"HW3 gets a v14 branch; not scored in the survey yet","public":true},{"version":"14.3.8","date":"2026-08-26","approx":false,"branch":"HW4","note":"","public":true},{"version":"14.3.9","date":"2026-09-06","approx":false,"branch":"HW4","note":"","public":true}],"eras":[{"major":9,"start":"2021-07-10","opens":"9.0","end":"2021-09-11"},{"major":10,"start":"2021-09-11","opens":"10.0","end":"2023-02-14"},{"major":11,"start":"2023-02-14","opens":"11.3","end":"2024-01-21"},{"major":12,"start":"2024-01-21","opens":"12.1.2","end":"2024-11-30"},{"major":13,"start":"2024-11-30","opens":"13.2","end":"2025-10-07"},{"major":14,"start":"2025-10-07","opens":"14.1","end":null}],"pinned":[],"generated":"2026-09-17","build":"235551","sourceRows":36};
+const DATA = {"forkAt":"12.3.x","band":[8.5,9.0],"now":{"date":"2026-12-06","build":"15.0.2"},"versions":[{"id":"10-69-25-2","label":"10.69.25.2","date":"2023-01-16","default":true,"track":"shared"},{"id":"11-3-6","label":"11.3.6","date":"2023-04-08","default":true,"track":"shared"},{"id":"11-4-2","label":"11.4.2","date":"2023-05-26","default":false,"track":"shared"},{"id":"11-4-4","label":"11.4.4","date":"2023-06-19","default":true,"track":"shared"},{"id":"12-2-1","label":"12.2.1","date":"2024-02-18","default":false,"track":"shared"},{"id":"12-3-x","label":"12.3.x","date":"2024-03-12","default":true,"track":"shared"},{"id":"13-2-x","label":"13.2.x","date":"2024-11-30","default":true,"track":"hw4"},{"id":"12-6-x","label":"12.6.x","date":"2024-12-30","default":false,"track":"hw3"},{"id":"14-2-x","label":"14.2.x","date":"2025-11-21","default":true,"track":"hw4"},{"id":"14-3-x","label":"14.3.x","date":"2026-04-07","default":true,"track":"hw4"},{"id":"15-0-x","label":"15.0.x","date":"2026-11-21","default":true,"track":"hw4"}],"categories":[{"id":"comfort","name":"COMFORT","short":"Comfort","count":8},{"id":"common","name":"COMMON SAFETY CRITICAL","short":"Common Safety-Critical","count":6},{"id":"rare","name":"LESS FREQUENT SAFETY CRITICAL","short":"Less Frequent Safety-Critical","count":5},{"id":"law","name":"FOLLOW THE LAW","short":"Follow the Law","count":6},{"id":"robotaxi","name":"ROBOTAXI SPECIFIC","short":"Robotaxi-Specific","count":5},{"id":"misc","name":"MISC.","short":"Miscellaneous","count":4}],"features":[{"id":"smooth-right-left-turns","name":"Smooth right/left turns","cat":"comfort","weight":5.0,"thresh":9.0,"desc":"A turn should be completed in a single swoop without any hesitation (hesitation is observed with the wheel jerking back and forth during a turn)","scores":{"10-69-25-2":7.0,"11-3-6":8.0,"11-4-2":8.0,"11-4-4":8.0,"12-2-1":10.0,"12-3-x":10.0,"13-2-x":10.0,"12-6-x":9.0,"14-2-x":10.0,"14-3-x":10.0,"15-0-x":10.0},"flags":{"robotaxi":true,"disengage":false,"critical":false},"order":1},{"id":"smooth-hairpin-turns","name":"Smooth hairpin turns","cat":"comfort","weight":3.0,"thresh":9.0,"desc":"A hairpin turn occurs mostly at highway on-ramps/off-rams and should be smooth circular path following the inside lane markings, no hard braking to adjust speed","scores":{"10-69-25-2":3.0,"11-3-6":8.0,"11-4-2":8.0,"11-4-4":8.0,"12-2-1":10.0,"12-3-x":10.0,"13-2-x":10.0,"12-6-x":9.0,"14-2-x":10.0,"14-3-x":10.0,"15-0-x":10.0},"flags":{"robotaxi":true,"disengage":false,"critical":false},"order":2},{"id":"smooth-and-prompt-lane-changes","name":"Smooth and prompt lane changes","cat":"comfort","weight":5.0,"thresh":9.0,"desc":"FSD should initiate a turn signal when adjacent lane is open and start moving over immediately with a gradual drift (instead of robotic jerk)","scores":{"10-69-25-2":3.0,"11-3-6":9.0,"11-4-2":9.0,"11-4-4":9.0,"12-2-1":9.0,"12-3-x":9.0,"13-2-x":10.0,"12-6-x":9.0,"14-2-x":9.5,"14-3-x":9.5,"15-0-x":9.5},"flags":{"robotaxi":true,"disengage":false,"critical":false},"order":3},{"id":"lane-change-in-moderate-traffic","name":"Lane change in moderate traffic","cat":"comfort","weight":5.0,"thresh":9.0,"desc":"Moderate traffic on highway is roughly 15-40mph, FSD usually needs to either speed up or slow down to find a gap between cars and then intiate turn signal and complete lane change","scores":{"10-69-25-2":3.0,"11-3-6":8.0,"11-4-2":8.0,"11-4-4":9.0,"12-2-1":9.0,"12-3-x":9.0,"13-2-x":10.0,"12-6-x":9.0,"14-2-x":9.5,"14-3-x":9.5,"15-0-x":9.5},"flags":{"robotaxi":true,"disengage":false,"critical":false},"order":4},{"id":"lane-change-in-heavy-bumper-to-bumper-traffic","name":"Lane change in heavy (bumper to bumper) traffic","cat":"comfort","weight":3.0,"thresh":8.0,"desc":"Heavy traffic is 0 to 15mph, FSD usually needs to stop and wait until gap forms or, in really heavy traffic, needs to initiate a turn signal for adjacent lane to create space","scores":{"10-69-25-2":1.0,"11-3-6":5.0,"11-4-2":6.0,"11-4-4":7.0,"12-2-1":8.0,"12-3-x":8.0,"13-2-x":9.0,"12-6-x":9.0,"14-2-x":9.0,"14-3-x":9.0,"15-0-x":9.0},"flags":{"robotaxi":true,"disengage":true,"critical":false},"order":5},{"id":"comfortable-stopping-accelerating","name":"Comfortable stopping/accelerating","cat":"comfort","weight":5.0,"thresh":8.0,"desc":"FSD should have a consistent slow down and acceleration curve from coasting to 0 speed and 0 to coasting. No abrupt stops at yellow lights.","scores":{"10-69-25-2":7.0,"11-3-6":8.0,"11-4-2":8.0,"11-4-4":8.0,"12-2-1":7.0,"12-3-x":7.0,"13-2-x":9.0,"12-6-x":8.0,"14-2-x":9.0,"14-3-x":8.5,"15-0-x":8.5},"flags":{"robotaxi":true,"disengage":false,"critical":false},"order":6},{"id":"merging-into-highway-w-heavy-traffic","name":"Merging into highway w/ heavy traffic","cat":"comfort","weight":5.0,"thresh":9.0,"desc":"FSD should find the earliest gap in cars to merge with traffic. Only in bumper-to-bumper traffic it should proceed slowly all the way to the end of the merge lane.","scores":{"10-69-25-2":6.0,"11-3-6":6.0,"11-4-2":7.0,"11-4-4":8.0,"12-2-1":8.0,"12-3-x":8.0,"13-2-x":9.0,"12-6-x":9.0,"14-2-x":9.0,"14-3-x":9.0,"15-0-x":9.0},"flags":{"robotaxi":true,"disengage":true,"critical":true},"order":7},{"id":"slow-down-smooth-over-speed-bump-or-dips","name":"Slow down/smooth over speed bump or dips","cat":"comfort","weight":5.0,"thresh":9.0,"desc":"FSD should slow down to the appropriate speed for type of speed bump (NOTE: some speed bumps require to slow down to 5 MPH, others to 25)","scores":{"10-69-25-2":5.0,"11-3-6":5.0,"11-4-2":5.0,"11-4-4":5.0,"12-2-1":9.0,"12-3-x":9.0,"13-2-x":9.0,"12-6-x":9.0,"14-2-x":9.0,"14-3-x":9.0,"15-0-x":9.0},"flags":{"robotaxi":true,"disengage":true,"critical":false},"order":8},{"id":"consistent-unprotected-left-turns","name":"Consistent unprotected left turns","cat":"common","weight":5.0,"thresh":8.0,"desc":"Unprotected left turn can be at traffic light started from the middle of the intersection in the leftmost lane, or non-traffic light intersection \"Chuck Cook style\". In both scenarios FSD should not get stuck in the middle of the road impeding cross traffic","scores":{"10-69-25-2":6.0,"11-3-6":6.0,"11-4-2":6.0,"11-4-4":6.0,"12-2-1":6.0,"12-3-x":7.0,"13-2-x":7.0,"12-6-x":7.0,"14-2-x":7.0,"14-3-x":7.0,"15-0-x":7.0},"flags":{"robotaxi":true,"disengage":true,"critical":true},"order":9},{"id":"consistent-right-turn-on-red","name":"Consistent right turn on red","cat":"common","weight":5.0,"thresh":9.0,"desc":"When at an intersection and we have a red light, FSD should yield to cross traffic, opposing traffic with left turn on green arrow, and proceed to turn on red only when safe","scores":{"10-69-25-2":6.0,"11-3-6":6.0,"11-4-2":6.0,"11-4-4":6.0,"12-2-1":7.0,"12-3-x":8.0,"13-2-x":7.0,"12-6-x":7.0,"14-2-x":8.0,"14-3-x":8.0,"15-0-x":8.0},"flags":{"robotaxi":true,"disengage":true,"critical":true},"order":10},{"id":"operation-in-rain-inclement-weather","name":"Operation in rain/inclement weather","cat":"common","weight":5.0,"thresh":9.0,"desc":"Once FSD is engaged, the software should allow driver to keep FSD enabled throughout the entire trip whether its light or heavy rain","scores":{"10-69-25-2":2.0,"11-3-6":7.0,"11-4-2":7.0,"11-4-4":7.0,"12-2-1":7.0,"12-3-x":7.0,"13-2-x":8.0,"12-6-x":7.0,"14-2-x":9.0,"14-3-x":9.0,"15-0-x":9.0},"flags":{"robotaxi":true,"disengage":true,"critical":false},"order":11},{"id":"merging-cars-into-our-lane-on-highway","name":"Merging cars into our lane on highway","cat":"common","weight":5.0,"thresh":9.0,"desc":"This occurs usually on highway when we are in the righmost lane and cars are merging into our lane from on-ramp, FSD should adjust speed to allow the merging car to go in front or behind us","scores":{"10-69-25-2":7.0,"11-3-6":7.0,"11-4-2":7.0,"11-4-4":7.0,"12-2-1":7.0,"12-3-x":7.0,"13-2-x":8.0,"12-6-x":8.0,"14-2-x":9.0,"14-3-x":9.0,"15-0-x":9.0},"flags":{"robotaxi":true,"disengage":true,"critical":true},"order":12},{"id":"timely-reaction-to-slowing-traffic-on-highway","name":"Timely reaction to slowing traffic on highway","cat":"common","weight":5.0,"thresh":9.0,"desc":"Often highway traffic slows suddenly in the distance (eg from cruising speed of 65 to 15 or even 0). FSD needs to look ahead and start slowing down gradually instead of waiting to slam on breaks last second. Similarly if our lane is empty but adjacent lane has a line of cars that have stopped, we need to reduce our speed to a safe speed (eg 15mph) in case anyone cuts in front of us","scores":{"10-69-25-2":5.0,"11-3-6":7.0,"11-4-2":7.0,"11-4-4":7.0,"12-2-1":7.0,"12-3-x":7.0,"13-2-x":7.0,"12-6-x":7.0,"14-2-x":8.0,"14-3-x":8.0,"15-0-x":8.0},"flags":{"robotaxi":true,"disengage":true,"critical":true},"order":13},{"id":"roundabouts","name":"Roundabouts","cat":"common","weight":5.0,"thresh":8.0,"desc":"FSD should complete a roundabout safely from the lane it was initiated and should yield to any cars that were in the roundabout ahead of it before proceeding","scores":{"10-69-25-2":4.0,"11-3-6":4.0,"11-4-2":4.0,"11-4-4":4.0,"12-2-1":8.0,"12-3-x":8.0,"13-2-x":8.0,"12-6-x":8.0,"14-2-x":9.0,"14-3-x":9.0,"15-0-x":9.0},"flags":{"robotaxi":true,"disengage":true,"critical":true},"order":14},{"id":"traffic-cop-hand-signal-navigation","name":"Traffic cop/hand signal navigation","cat":"rare","weight":3.0,"thresh":8.0,"desc":"FSD should recognize the hand signals from traffic police officer and proceed only when allowed with gesture","scores":{"10-69-25-2":1.0,"11-3-6":1.0,"11-4-2":1.0,"11-4-4":1.0,"12-2-1":1.0,"12-3-x":1.0,"13-2-x":1.0,"12-6-x":1.0,"14-2-x":6.0,"14-3-x":6.0,"15-0-x":6.0},"flags":{"robotaxi":true,"disengage":true,"critical":true},"order":15},{"id":"stopped-school-bus-surveyed-from-public","name":"Stopped school bus (surveyed from public)","cat":"rare","weight":3.0,"thresh":10.0,"desc":"FSD should stop and wait for school bus that has flashing red lights and/or STOP sign activated","scores":{"10-69-25-2":2.0,"11-3-6":2.0,"11-4-2":2.0,"11-4-4":2.0,"12-2-1":2.0,"12-3-x":2.0,"13-2-x":6.0,"12-6-x":2.0,"14-2-x":8.0,"14-3-x":8.0,"15-0-x":8.0},"flags":{"robotaxi":true,"disengage":true,"critical":true},"order":16},{"id":"navigate-through-construction-zone-coned-lanes","name":"Navigate through construction zone/coned lanes","cat":"rare","weight":5.0,"thresh":9.0,"desc":"FSD should slow down to 10-20MPH in city construction zones and move over promptly if lane has been coned off. Also must navigate smoothly through coned lanes","scores":{"10-69-25-2":3.0,"11-3-6":3.0,"11-4-2":3.0,"11-4-4":3.0,"12-2-1":7.0,"12-3-x":7.0,"13-2-x":7.0,"12-6-x":7.0,"14-2-x":9.0,"14-3-x":9.0,"15-0-x":9.0},"flags":{"robotaxi":true,"disengage":true,"critical":true},"order":17},{"id":"avoid-debris-hazards-on-road","name":"Avoid debris/hazards on road","cat":"rare","weight":5.0,"thresh":9.0,"desc":"FSD should avoid debris (eg garbage, tree branch, boxes, protruding hazards, etc) by swerving away from them but maintaining lane when possible","scores":{"10-69-25-2":1.0,"11-3-6":3.0,"11-4-2":4.0,"11-4-4":4.0,"12-2-1":4.0,"12-3-x":4.0,"13-2-x":6.0,"12-6-x":4.0,"14-2-x":7.0,"14-3-x":7.0,"15-0-x":7.0},"flags":{"robotaxi":true,"disengage":true,"critical":false},"order":18},{"id":"understanding-special-road-signs","name":"Understanding special road signs","cat":"rare","weight":3.0,"thresh":8.0,"desc":"FSD should be able to read special/unique or temporary construction road signs","scores":{"10-69-25-2":1.0,"11-3-6":1.0,"11-4-2":1.0,"11-4-4":1.0,"12-2-1":1.0,"12-3-x":1.0,"13-2-x":1.0,"12-6-x":1.0,"14-2-x":1.0,"14-3-x":1.0,"15-0-x":1.0},"flags":{"robotaxi":true,"disengage":true,"critical":false},"order":19},{"id":"pull-over-for-emergency-vehicles","name":"Pull over for emergency vehicles","cat":"law","weight":5.0,"thresh":9.0,"desc":"FSD should pull over to the right most lane (or stop) when police car, ambulance, fire truck have active emergency lights and sirens","scores":{"10-69-25-2":1.0,"11-3-6":1.0,"11-4-2":1.0,"11-4-4":1.0,"12-2-1":1.0,"12-3-x":1.0,"13-2-x":5.0,"12-6-x":1.0,"14-2-x":8.0,"14-3-x":8.0,"15-0-x":8.0},"flags":{"robotaxi":true,"disengage":true,"critical":true},"order":20},{"id":"detect-proper-posted-speed-limits","name":"Detect proper posted speed limits","cat":"law","weight":5.0,"thresh":8.0,"desc":"Proper speed limits should be set based on signs or type of road. Also there should be a prompt transition of speed limit from city to highway road, usually occuring on an on-ramp","scores":{"10-69-25-2":6.0,"11-3-6":6.0,"11-4-2":7.0,"11-4-4":7.0,"12-2-1":7.0,"12-3-x":7.0,"13-2-x":7.0,"12-6-x":7.0,"14-2-x":7.0,"14-3-x":7.0,"15-0-x":7.0},"flags":{"robotaxi":true,"disengage":false,"critical":false},"order":21},{"id":"proper-behavior-at-flashing-red-lights","name":"Proper behavior at flashing red lights","cat":"law","weight":5.0,"thresh":10.0,"desc":"FSD should stop at a flashing red (usually a crosswalk or inoperable traffic light) and proceed when safe","scores":{"10-69-25-2":5.0,"11-3-6":5.0,"11-4-2":5.0,"11-4-4":5.0,"12-2-1":2.0,"12-3-x":2.0,"13-2-x":9.0,"12-6-x":2.0,"14-2-x":9.0,"14-3-x":9.0,"15-0-x":9.0},"flags":{"robotaxi":true,"disengage":true,"critical":true},"order":22},{"id":"proper-behavior-at-yield-signs","name":"Proper behavior at yield signs","cat":"law","weight":5.0,"thresh":9.0,"desc":"FSD should only stop at yield sign when yielding to other traffic, otherwise if clear should keep moving","scores":{"10-69-25-2":3.0,"11-3-6":3.0,"11-4-2":3.0,"11-4-4":3.0,"12-2-1":7.0,"12-3-x":7.0,"13-2-x":7.0,"12-6-x":7.0,"14-2-x":8.0,"14-3-x":8.0,"15-0-x":8.0},"flags":{"robotaxi":true,"disengage":true,"critical":false},"order":23},{"id":"keep-clear-lane-traffic-and-railroad-tracks","name":"Keep Clear (lane traffic and railroad tracks)","cat":"law","weight":5.0,"thresh":8.0,"desc":"FSD should obey keep clear road markings and not block traffic in intersections","scores":{"10-69-25-2":1.0,"11-3-6":1.0,"11-4-2":1.0,"11-4-4":1.0,"12-2-1":7.0,"12-3-x":7.0,"13-2-x":7.0,"12-6-x":7.0,"14-2-x":8.0,"14-3-x":8.0,"15-0-x":8.0},"flags":{"robotaxi":true,"disengage":true,"critical":false},"order":24},{"id":"proper-turn-signaling","name":"Proper turn signaling","cat":"law","weight":2.0,"thresh":8.0,"desc":"FSD needs to signal when making a turn, changing lanes, and merging into highway. It should not signal at any other times (especially not signal opposite of actual intent to confuse other drivers)","scores":{"10-69-25-2":5.0,"11-3-6":7.0,"11-4-2":7.0,"11-4-4":7.0,"12-2-1":8.0,"12-3-x":8.0,"13-2-x":9.0,"12-6-x":8.0,"14-2-x":9.0,"14-3-x":9.0,"15-0-x":9.0},"flags":{"robotaxi":true,"disengage":false,"critical":false},"order":25},{"id":"proper-lane-planning-selection-for-navigation","name":"Proper lane planning/selection for navigation","cat":"robotaxi","weight":3.0,"thresh":8.0,"desc":"FSD should plan ahead and choose a proper turn lane in advance. (eg If a left turn with two turning lanes is immediately followed by a right turn, it needs to choose the rightmost left turn lane)","scores":{"10-69-25-2":3.0,"11-3-6":5.0,"11-4-2":5.0,"11-4-4":5.0,"12-2-1":7.0,"12-3-x":7.0,"13-2-x":7.0,"12-6-x":7.0,"14-2-x":7.0,"14-3-x":7.0,"15-0-x":7.0},"flags":{"robotaxi":true,"disengage":true,"critical":false},"order":26},{"id":"u-turns","name":"U-turns","cat":"robotaxi","weight":5.0,"thresh":8.0,"desc":"FSD should complete u-turns from left-most lane when permitted","scores":{"10-69-25-2":1.0,"11-3-6":1.0,"11-4-2":1.0,"11-4-4":1.0,"12-2-1":7.0,"12-3-x":7.0,"13-2-x":8.0,"12-6-x":7.0,"14-2-x":9.0,"14-3-x":9.0,"15-0-x":9.5},"flags":{"robotaxi":true,"disengage":true,"critical":false},"order":27},{"id":"reverse","name":"Reverse","cat":"robotaxi","weight":5.0,"thresh":10.0,"desc":"FSD should be able to reverse to get out of a stuck situation or reverse out of a parking spot","scores":{"10-69-25-2":1.0,"11-3-6":1.0,"11-4-2":1.0,"11-4-4":1.0,"12-2-1":1.0,"12-3-x":1.0,"13-2-x":6.0,"12-6-x":1.0,"14-2-x":8.0,"14-3-x":8.0,"15-0-x":8.0},"flags":{"robotaxi":true,"disengage":true,"critical":false},"order":28},{"id":"navigating-through-parking-lots","name":"Navigating through parking lots","cat":"robotaxi","weight":3.0,"thresh":8.0,"desc":"FSD should be able to navigate through a parking lot to the front of an establishment","scores":{"10-69-25-2":1.0,"11-3-6":1.0,"11-4-2":1.0,"11-4-4":1.0,"12-2-1":6.0,"12-3-x":6.0,"13-2-x":7.0,"12-6-x":6.0,"14-2-x":8.0,"14-3-x":8.0,"15-0-x":8.5},"flags":{"robotaxi":true,"disengage":true,"critical":false},"order":29},{"id":"parking","name":"Parking","cat":"robotaxi","weight":5.0,"thresh":8.0,"desc":"FSD should be able to find a parking spot and park","scores":{"10-69-25-2":1.0,"11-3-6":1.0,"11-4-2":1.0,"11-4-4":1.0,"12-2-1":4.0,"12-3-x":4.0,"13-2-x":5.0,"12-6-x":4.0,"14-2-x":7.0,"14-3-x":7.0,"15-0-x":8.0},"flags":{"robotaxi":false,"disengage":true,"critical":false},"order":30},{"id":"quick-reaction-to-blocked-lanes-ahead","name":"Quick reaction to blocked lanes ahead","cat":"misc","weight":2.0,"thresh":9.0,"desc":"As soon as FSD can see a stopped car or blocked lane in path it should react prompty to change lanes instead of waiting until it's right behind the stopped vehicle to make the move","scores":{"10-69-25-2":3.0,"11-3-6":3.0,"11-4-2":5.0,"11-4-4":6.0,"12-2-1":8.0,"12-3-x":8.0,"13-2-x":8.0,"12-6-x":8.0,"14-2-x":9.0,"14-3-x":9.0,"15-0-x":9.0},"flags":{"robotaxi":false,"disengage":false,"critical":false},"order":31},{"id":"proper-speed-for-traffic-flow-and-auto-speed-con","name":"Proper speed for traffic flow and auto speed control","cat":"misc","weight":3.0,"thresh":9.0,"desc":"FSD should keep safe distance behind lead car and should speed up with flow of traffic (ie not too slow so that large distance develops with lead car)","scores":{"10-69-25-2":6.0,"11-3-6":9.0,"11-4-2":8.0,"11-4-4":8.0,"12-2-1":8.0,"12-3-x":7.0,"13-2-x":9.0,"12-6-x":8.0,"14-2-x":9.0,"14-3-x":8.5,"15-0-x":8.5},"flags":{"robotaxi":true,"disengage":false,"critical":false},"order":32},{"id":"avoid-potholes","name":"Avoid potholes","cat":"misc","weight":2.0,"thresh":7.0,"desc":"FSD should avoid potholes by swerving away from them but maintaining lane when possible","scores":{"10-69-25-2":1.0,"11-3-6":1.0,"11-4-2":1.0,"11-4-4":1.0,"12-2-1":1.0,"12-3-x":1.0,"13-2-x":1.0,"12-6-x":1.0,"14-2-x":3.0,"14-3-x":3.0,"15-0-x":7.0},"flags":{"robotaxi":true,"disengage":true,"critical":false},"order":33},{"id":"avoid-coasting-in-blind-spots","name":"Avoid coasting in blind spots","cat":"misc","weight":1.0,"thresh":8.0,"desc":"FSD should not change lanes directly into the blind spots of another car unless necessary, and should not coast continuosly in the blind spot of another car","scores":{"10-69-25-2":1.0,"11-3-6":1.0,"11-4-2":1.0,"11-4-4":1.0,"12-2-1":1.0,"12-3-x":1.0,"13-2-x":1.0,"12-6-x":1.0,"14-2-x":1.0,"14-3-x":1.0,"15-0-x":1.0},"flags":{"robotaxi":false,"disengage":false,"critical":false},"order":34},{"id":"intervention-free-drives-pressing-accelerator","name":"Intervention free drives (pressing accelerator)","cat":"general","weight":10.0,"thresh":9.0,"desc":"","scores":{"10-69-25-2":3.0,"11-3-6":3.0,"11-4-2":5.0,"11-4-4":5.0,"12-2-1":7.0,"12-3-x":7.0,"13-2-x":8.0,"12-6-x":7.0,"14-2-x":8.5,"14-3-x":8.5,"15-0-x":8.5},"flags":{"robotaxi":false,"disengage":false,"critical":false},"order":35},{"id":"general-frequency-of-disengagements","name":"General frequency of disengagements","cat":"general","weight":10.0,"thresh":9.0,"desc":"","scores":{"10-69-25-2":6.0,"11-3-6":6.0,"11-4-2":7.0,"11-4-4":7.0,"12-2-1":8.0,"12-3-x":8.0,"13-2-x":9.0,"12-6-x":8.0,"14-2-x":9.5,"14-3-x":9.5,"15-0-x":9.5},"flags":{"robotaxi":false,"disengage":false,"critical":false},"order":36}],"events":[{"date":"2024-04-01","who":"EXAMPLE - replace me","kind":"claim","url":"","claim":"Paste a real quote here with the date it was posted. Delete these two examples once you have added your own."},{"date":"2025-06-01","who":"EXAMPLE - replace me","kind":"claim","url":"","claim":"A second example. Set kind to 'claim' for a prediction you want checked against the data, or 'event' for something that actually happened."},{"date":"2024-12-16","who":"Hardware split","kind":"event","url":"","claim":"HW4 cars move to FSD v13. HW3 cars stay on the 12.6 branch - the two hardware generations stop sharing a build here."}],"posts":[],"releases":[{"version":"9.0","date":"2021-07-10","approx":false,"branch":"HW3","note":"First public FSD Beta","public":true},{"version":"9.1","date":"2021-07-31","approx":false,"branch":"HW3","note":"","public":true},{"version":"9.2","date":"2021-08-15","approx":false,"branch":"HW3","note":"","public":true},{"version":"10.0","date":"2021-09-11","approx":false,"branch":"HW3","note":"","public":true},{"version":"10.1","date":"2021-09-27","approx":false,"branch":"HW3","note":"","public":true},{"version":"10.2","date":"2021-10-11","approx":false,"branch":"HW3","note":"","public":true},{"version":"10.3","date":"2021-10-24","approx":false,"branch":"HW3","note":"Pulled and re-released after regressions","public":true},{"version":"10.4","date":"2021-11-06","approx":false,"branch":"HW3","note":"","public":true},{"version":"10.5","date":"2021-11-21","approx":false,"branch":"HW3","note":"","public":true},{"version":"10.6","date":"2021-12-04","approx":false,"branch":"HW3","note":"","public":true},{"version":"10.7","date":"2021-12-19","approx":false,"branch":"HW3","note":"","public":true},{"version":"10.8","date":"2021-12-23","approx":false,"branch":"HW3","note":"","public":true},{"version":"10.9","date":"2022-01-16","approx":false,"branch":"HW3","note":"","public":true},{"version":"10.10","date":"2022-02-01","approx":false,"branch":"HW3","note":"","public":true},{"version":"10.12","date":"2022-05-18","approx":false,"branch":"HW3","note":"","public":true},{"version":"10.13","date":"2022-07-18","approx":false,"branch":"HW3","note":"","public":true},{"version":"10.69","date":"2022-08-21","approx":false,"branch":"HW3","note":"Single-stack city driving","public":true},{"version":"10.69.2","date":"2022-09-11","approx":false,"branch":"HW3","note":"","public":true},{"version":"11","date":"2022-11-12","approx":false,"branch":"HW3","note":"Single stack extended to highway","public":true},{"version":"10.69.25","date":"2022-12-19","approx":false,"branch":"HW3","note":"","public":true},{"version":"10.69.25.2","date":"2023-01-16","approx":false,"branch":"HW3","note":"","public":true},{"version":"11.3","date":"2023-02-14","approx":false,"branch":"HW3","note":"","public":true},{"version":"11.3.1","date":"2023-03-07","approx":false,"branch":"HW3","note":"","public":true},{"version":"11.3.2","date":"2023-03-19","approx":false,"branch":"HW3","note":"","public":true},{"version":"11.3.3","date":"2023-03-24","approx":false,"branch":"HW3","note":"","public":true},{"version":"11.3.4","date":"2023-03-31","approx":false,"branch":"HW3","note":"","public":true},{"version":"11.3.5","date":"2023-04-01","approx":false,"branch":"HW3","note":"","public":true},{"version":"11.3.6","date":"2023-04-08","approx":false,"branch":"HW3","note":"","public":true},{"version":"11.4","date":"2023-04-17","approx":false,"branch":"HW3","note":"","public":true},{"version":"11.4.1","date":"2023-05-10","approx":false,"branch":"HW3","note":"","public":true},{"version":"11.4.2","date":"2023-05-26","approx":false,"branch":"HW3","note":"","public":true},{"version":"11.4.3","date":"2023-06-09","approx":false,"branch":"HW3","note":"","public":true},{"version":"11.4.4","date":"2023-06-19","approx":false,"branch":"HW3","note":"","public":true},{"version":"11.4.5","date":"2023-07-08","approx":false,"branch":"HW3","note":"","public":true},{"version":"11.4.6","date":"2023-07-21","approx":false,"branch":"HW3","note":"","public":true},{"version":"11.4.7","date":"2023-08-24","approx":false,"branch":"HW3","note":"","public":true},{"version":"12","date":"2023-11-24","approx":false,"branch":"both","note":"End-to-end neural net replaces explicit code","public":false},{"version":"12.1","date":"2023-12-24","approx":false,"branch":"both","note":"","public":false},{"version":"12.1.1","date":"2024-01-12","approx":false,"branch":"both","note":"","public":false},{"version":"12.1.2","date":"2024-01-21","approx":false,"branch":"both","note":"","public":true},{"version":"12.2","date":"2024-02-09","approx":false,"branch":"both","note":"","public":true},{"version":"12.2.1","date":"2024-02-18","approx":false,"branch":"both","note":"","public":true},{"version":"12.3","date":"2024-03-12","approx":false,"branch":"both","note":"First branded FSD (Supervised)","public":true},{"version":"12.3.1","date":"2024-03-24","approx":false,"branch":"both","note":"","public":true},{"version":"12.3.2","date":"2024-03-26","approx":false,"branch":"both","note":"","public":true},{"version":"12.3.2.1","date":"2024-03-27","approx":false,"branch":"both","note":"","public":true},{"version":"12.3.3","date":"2024-03-30","approx":false,"branch":"both","note":"","public":true},{"version":"12.3.4","date":"2024-04-10","approx":false,"branch":"both","note":"","public":true},{"version":"12.3.5","date":"2024-04-19","approx":false,"branch":"both","note":"","public":true},{"version":"12.3.6","date":"2024-04-28","approx":false,"branch":"both","note":"","public":true},{"version":"12.5.5","date":"2024-09-30","approx":false,"branch":"HW3","note":"","public":true},{"version":"13.2","date":"2024-11-30","approx":false,"branch":"HW4","note":"HW4 only","public":true},{"version":"12.5.6.4","date":"2024-12-03","approx":false,"branch":"HW3","note":"","public":true},{"version":"13.2.1","date":"2024-12-15","approx":false,"branch":"HW4","note":"","public":true},{"version":"13.2.2","date":"2024-12-21","approx":false,"branch":"HW4","note":"","public":true},{"version":"13.2.2.1","date":"2024-12-23","approx":false,"branch":"HW4","note":"","public":true},{"version":"12.6","date":"2024-12-30","approx":false,"branch":"HW3","note":"HW3 branch - HW4 cars move to 13.x here","public":true},{"version":"12.6.1","date":"2025-01-11","approx":false,"branch":"HW3","note":"","public":true},{"version":"12.6.2","date":"2025-01-22","approx":false,"branch":"HW3","note":"","public":true},{"version":"13.2.6","date":"2025-01-31","approx":false,"branch":"HW4","note":"","public":true},{"version":"12.6.3","date":"2025-02-08","approx":false,"branch":"HW3","note":"","public":true},{"version":"13.2.7","date":"2025-02-08","approx":false,"branch":"HW4","note":"","public":true},{"version":"12.6.4","date":"2025-02-27","approx":false,"branch":"HW3","note":"","public":true},{"version":"13.2.8","date":"2025-02-27","approx":false,"branch":"HW4","note":"","public":true},{"version":"13.2.9","date":"2025-08-28","approx":false,"branch":"HW4","note":"","public":true},{"version":"14.1","date":"2025-10-07","approx":false,"branch":"HW4","note":"","public":true},{"version":"14.1.1","date":"2025-10-12","approx":false,"branch":"HW4","note":"","public":true},{"version":"14.1.2","date":"2025-10-16","approx":false,"branch":"HW4","note":"","public":true},{"version":"14.1.3","date":"2025-10-20","approx":false,"branch":"HW4","note":"","public":true},{"version":"14.1.4","date":"2025-10-25","approx":false,"branch":"HW4","note":"","public":true},{"version":"14.1.5","date":"2025-11-03","approx":false,"branch":"HW4","note":"","public":true},{"version":"14.1.7","date":"2025-11-12","approx":false,"branch":"HW4","note":"","public":true},{"version":"14.2","date":"2025-11-21","approx":false,"branch":"HW4","note":"","public":true},{"version":"14.2.1","date":"2025-11-27","approx":false,"branch":"HW4","note":"","public":true},{"version":"14.2.1.25","date":"2025-12-13","approx":false,"branch":"HW4","note":"","public":true},{"version":"14.2.2","date":"2025-12-22","approx":false,"branch":"HW4","note":"","public":true},{"version":"14.2.2.1","date":"2025-12-24","approx":false,"branch":"HW4","note":"","public":true},{"version":"14.2.2.2","date":"2025-12-29","approx":false,"branch":"HW4","note":"","public":true},{"version":"14.2.2.3","date":"2026-01-13","approx":false,"branch":"HW4","note":"","public":true},{"version":"14.2.2.4","date":"2026-01-24","approx":false,"branch":"HW4","note":"","public":true},{"version":"14.2.2.5","date":"2026-02-15","approx":false,"branch":"HW4","note":"","public":true},{"version":"14.3","date":"2026-04-07","approx":false,"branch":"HW4","note":"","public":true},{"version":"14.3.1","date":"2026-04-14","approx":false,"branch":"HW4","note":"","public":true},{"version":"14.3.2","date":"2026-04-22","approx":false,"branch":"HW4","note":"","public":true},{"version":"14.3.3","date":"2026-05-17","approx":false,"branch":"HW4","note":"","public":true},{"version":"14.3.4","date":"2026-06-11","approx":false,"branch":"HW4","note":"","public":true},{"version":"14.3.5","date":"2026-07-13","approx":false,"branch":"HW4","note":"","public":true},{"version":"14.3.6","date":"2026-07-21","approx":false,"branch":"HW4","note":"","public":true},{"version":"14.3.7","date":"2026-08-01","approx":false,"branch":"HW4","note":"","public":true},{"version":"14.1 Lite","date":"2026-08-26","approx":false,"branch":"HW3","note":"HW3 gets a v14 branch; not scored in the survey yet","public":true},{"version":"14.3.8","date":"2026-08-26","approx":false,"branch":"HW4","note":"","public":true},{"version":"14.3.9","date":"2026-09-06","approx":false,"branch":"HW4","note":"","public":true},{"version":"14.2 Lite","date":"2026-09-08","approx":false,"branch":"HW3","note":"","public":true},{"version":"14.3.10","date":"2026-09-19","approx":false,"branch":"HW4","note":"","public":true},{"version":"14.3 Lite","date":"2026-10-07","approx":false,"branch":"HW3","note":"","public":true},{"version":"14.3.11","date":"2026-10-07","approx":false,"branch":"HW4","note":"","public":true},{"version":"14.3.12","date":"2026-10-10","approx":false,"branch":"HW4","note":"","public":true},{"version":"14.3.13","date":"2026-10-20","approx":false,"branch":"HW4","note":"","public":true},{"version":"15.0.1","date":"2026-11-21","approx":false,"branch":"HW4","note":"First v15 build","public":true},{"version":"15.0.2","date":"2026-12-02","approx":false,"branch":"HW4","note":"","public":true}],"eras":[{"major":9,"start":"2021-07-10","opens":"9.0","end":"2021-09-11"},{"major":10,"start":"2021-09-11","opens":"10.0","end":"2023-02-14"},{"major":11,"start":"2023-02-14","opens":"11.3","end":"2024-01-21"},{"major":12,"start":"2024-01-21","opens":"12.1.2","end":"2024-11-30"},{"major":13,"start":"2024-11-30","opens":"13.2","end":"2025-10-07"},{"major":14,"start":"2025-10-07","opens":"14.1","end":"2026-11-21"},{"major":15,"start":"2026-11-21","opens":"15.0.1","end":null}],"pinned":[],"untested":{"15-0-x":["avoid-coasting-in-blind-spots","avoid-debris-hazards-on-road","consistent-right-turn-on-red","detect-proper-posted-speed-limits","general-frequency-of-disengagements","keep-clear-lane-traffic-and-railroad-tracks","lane-change-in-heavy-bumper-to-bumper-traffic","merging-cars-into-our-lane-on-highway","navigate-through-construction-zone-coned-lanes","operation-in-rain-inclement-weather","proper-behavior-at-yield-signs","pull-over-for-emergency-vehicles","quick-reaction-to-blocked-lanes-ahead","reverse","roundabouts","stopped-school-bus-surveyed-from-public","timely-reaction-to-slowing-traffic-on-highway","traffic-cop-hand-signal-navigation","understanding-special-road-signs"]},"generated":"2026-12-06","build":"210507","sourceRows":36};
 
 /* \u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550
    1 \u00b7 THE KEY \u2014 four colours, discrete. No interpolation anywhere.
@@ -591,15 +612,17 @@ function drawSummary(){
   h += '</tr></thead><tbody>';
   C.forEach(c => {
     h += `<tr><th class="sum-name" scope="row">${esc(c.short)}</th>`;
-    vis.forEach(v => { const sc = catScore(v.id, c.id), col = scoreColor(sc);
-      h += `<td class="sum-cell" style="background:${col};color:${cellInk(col)}">${sc.toFixed(1)}</td>`; });
+    vis.forEach(v => { const sc = catScore(v.id, c.id), col = scoreColor(sc), nt = avgNT(v.id, c.id);
+      h += `<td class="sum-cell${nt ? ' nt' : ''}" style="background-color:${col};color:${cellInk(col)}">`
+         + (nt ? `<span class="num" style="background:${col}">${sc.toFixed(1)}</span>` : sc.toFixed(1)) + '</td>'; });
     if (state.target) h += `<td class="sum-tgt">${threshOf(f => f.cat === c.id).toFixed(1)}</td>`;
     h += '</tr>';
   });
   h += `</tbody><tfoot><tr class="sum-gap"><td colspan="${vis.length + 1 + (state.target?1:0)}"></td></tr>
         <tr class="sum-tot"><th class="sum-name" scope="row">Overall</th>`;
-  vis.forEach(v => { const sc = overall(v.id), col = scoreColor(sc);
-    h += `<td class="sum-cell${OVERALL_RING ? ' tot-ink' : ''}" style="background:${col};color:${totInk(col)}">${sc.toFixed(1)}</td>`; });
+  vis.forEach(v => { const sc = overall(v.id), col = scoreColor(sc), nt = avgNT(v.id, null);
+    h += `<td class="sum-cell${OVERALL_RING ? ' tot-ink' : ''}${nt ? ' nt' : ''}" style="background-color:${col};color:${totInk(col)}">`
+       + (nt ? `<span class="num" style="background:${col}">${sc.toFixed(1)}</span>` : sc.toFixed(1)) + '</td>'; });
   h += (state.target ? `<td class="sum-tgt">${T_ALL.toFixed(1)}</td>` : '') + '</tr></tfoot>';
   $('#tbl-summary').innerHTML = h;
 }
@@ -669,6 +692,20 @@ function wmean(vid, keep = () => true, pick = (f,v) => f.scores[v]){
 }
 const overall  = vid => wmean(vid);
 const catScore = (vid,cid) => wmean(vid, f => f.cat === cid);
+/* an average is provisional when any score in it is not retested on that release
+   (cid null = every criterion, i.e. the overall). UNTESTED lives with the Matrix. */
+const avgNT = (vid, cid) => !!(UNTESTED[vid] && F.some(f => (cid == null || f.cat === cid)
+                                 && UNTESTED[vid].has(f.id) && f.scores[vid] != null));
+/* canvas: light stripes over a filled cell, then a solid patch of its colour behind the text */
+function canvasStripe(x, X, Y, w, h, col, txt, font){
+  x.save(); x.beginPath(); x.rect(X, Y, w, h); x.clip();
+  x.strokeStyle = 'rgba(10,13,19,.38)'; x.lineWidth = 2.6;
+  for (let k = -h; k < w + h; k += 9.5){ x.beginPath(); x.moveTo(X + k, Y + h); x.lineTo(X + k + h, Y); x.stroke(); }
+  x.restore();
+  if (!txt) return;
+  x.font = font; const tw = x.measureText(txt).width, ph = h*0.62;
+  x.fillStyle = col; rr(x, X + w/2 - tw/2 - 7, Y + (h - ph)/2, tw + 14, ph, 4); x.fill();
+}
 const threshOf = (keep = () => true) => wmean(null, f => keep(f) && f.thresh != null, f => f.thresh);
 const T_ALL = threshOf();                 // sum of the per-feature targets \u2014 used in the matrix
 const BAND = DATA.band || [8.5, 9.0];     // the guesstimated robotaxi range \u2014 used on the chart
@@ -965,7 +1002,10 @@ function drawTimeline(opt){
     const PY = M.t - ERA_H + 6, PH = 32, RGT = W - M.r;
     ERAS.forEach(e => {
       const a = Math.max(M.l, X(e.t0));
-      const b = Math.min(RGT, X(e.t1 == null ? NOW : e.t1));
+      /* The major we are in gets at least a pill just wide enough for its
+         label - like V10 at the left edge - so a release that only just shipped still
+         reads as a version on the strip. It grows from there with time. */
+      const b = Math.min(RGT, e.t1 == null ? Math.max(X(NOW), a + Math.max(PH, monoW('V' + e.major, 16, 2.24) + 18) + 4) : X(e.t1));
       if (b - a < 8) return;                 /* era predates the chart window */
       g.append(el('rect',{x:a + 2, y:PY, width:b - a - 4, height:PH, rx:PH/2,
                           fill:'var(--raised)'}));
@@ -1307,7 +1347,7 @@ function summaryMetrics(vis){
   MEASURE.font = '600 15px "Barlow Condensed", Impact, sans-serif';
   const LBL = Math.ceil(Math.max(...C.map(c => MEASURE.measureText(c.short.toUpperCase()).width
                                               + c.short.length*1.05))) + 26;
-  const bottom = 12 + C.length*(RH + GAP) + 8 + 10 + RH;
+  const bottom = 12 + C.length*(RH + GAP) + 8 + 10 + RH + (anyNT(vis) ? 40 : 0);
   const top = -24;
   return {w: LBL + (nc - 1)*(CW + GAP) + CW, top, bottom, h: bottom - top};
 }
@@ -1337,15 +1377,24 @@ function drawSummaryInto(g, X0, Y0, vis, WIDTH){
     'WEIGHTED SCORE'));
 
   let y = Y0 + 12;
+  const pat = el('pattern',{id:'nt-hatch', width:7, height:7, patternUnits:'userSpaceOnUse',
+                            patternTransform:'rotate(45)'});
+  pat.append(el('rect',{x:0, y:0, width:2, height:7, fill:'rgba(10,13,19,.38)'}));
+  const defs = el('defs',{}); defs.append(pat); g.append(defs);
   /* a category's name takes its line colour while that line is plotted, so the
      summary and the chart point at each other; otherwise it stays grey */
-  const row = (label, get, tgt, big, ink) => {
+  const row = (label, get, tgt, big, ink, cid) => {
     g.append(el('text',{x:X0, y:y + RH*0.7,
       style:`font-family:var(--f-display);font-size:${big?16:15}px;font-weight:${big?700:600};`
         + `letter-spacing:.07em;text-transform:uppercase;fill:${big?'#fff':(ink || 'var(--ink-2)')}`}, label));
     vis.forEach((v, i) => {
       const sc = get(v.id), col = scoreColor(sc);
       g.append(el('rect',{x:cx(i), y, width:CW, height:RH, fill:col}));
+      if (avgNT(v.id, cid)){
+        const pw = (big ? 17 : 15) * 0.6 * 3 + 10, ph = RH * 0.62;
+        g.append(el('rect',{x:cx(i), y, width:CW, height:RH, fill:'url(#nt-hatch)'}));
+        g.append(el('rect',{x:cx(i) + CW/2 - pw/2, y:y + (RH - ph)/2, width:pw, height:ph, rx:3, fill:col}));
+      }
       g.append(el('text',{x:cx(i) + CW/2, y:y + RH*0.7, 'text-anchor':'middle',
         style:`font-family:var(--f-mono);font-size:${big?17:15}px;font-weight:${big?700:600};`
           + `fill:${big ? totInk(col) : cellInk(col)}`
@@ -1361,11 +1410,20 @@ function drawSummaryInto(g, X0, Y0, vis, WIDTH){
     y += RH + GAP;
   };
   C.forEach(c => row(c.short, vid => catScore(vid, c.id), threshOf(f => f.cat === c.id), false,
-                    state.cats.has(c.id) ? c.line : null));
+                    state.cats.has(c.id) ? c.line : null, c.id));
   y += 8;
   g.append(el('line',{x1:X0, x2:cx(nc-1) + CW, y1:y, y2:y, stroke:'var(--ink-2)','stroke-width':2}));
   y += 10;
-  row('Overall', overall, T_ALL, true);
+  row('Overall', overall, T_ALL, true, null, null);
+  /* one line of key, only while something on screen is striped */
+  if (anyNT(vis)){
+    y += 18;
+    g.append(el('rect',{x:X0, y, width:26, height:14, fill:'var(--k-green)'}));
+    g.append(el('rect',{x:X0, y, width:26, height:14, fill:'url(#nt-hatch)'}));
+    g.append(el('text',{x:X0 + 36, y:y + 11.5,
+      style:'font-family:var(--f-body);font-size:13px;fill:var(--ink-2)'},
+      'Striped = preliminary, testing still in progress on that release'));
+  }
 }
 </script>
 
@@ -1373,17 +1431,58 @@ function drawSummaryInto(g, X0, Y0, vis, WIDTH){
 /* \u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550
    4 \u00b7 MATRIX \u2014 compact. A cell is as wide as the number it holds.
    \u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550 */
+/* Untested: scores carried over to a release without being driven on it yet.
+   Keyed by version id -> Set of feature ids. Baked in from untested.json. */
+const UNTESTED = {};
+Object.entries(DATA.untested || {}).forEach(([v, ids]) => UNTESTED[v] = new Set(ids));
+const isNT = (f, v) => !!(UNTESTED[v.id] && UNTESTED[v.id].has(f.id));
+const anyNT = vis => vis.some(v => UNTESTED[v.id] && UNTESTED[v.id].size);
+const fmtN = n => String(Math.round(n * 10) / 10);
+/* "+1", "-0.5", or nothing when the score did not move */
+const chgTxt = d => { d = Math.round(d * 10) / 10; return d ? (d > 0 ? '+' : '\u2212') + fmtN(Math.abs(d)) : ''; };
+/* the change column compares the last two releases on screen */
+const chgPair = vis => vis.length >= 2 ? [vis[vis.length-2], vis[vis.length-1]] : null;
+
+function matrixKeyHTML(){
+  const vis = shown(), pr = chgPair(vis);
+  const lines = [];
+  if (pr) lines.push(`<span><i class="chg-sw">+1</i>Change since ${esc(vname(pr[0]))}, shown only where a score moved</span>`);
+  if (anyNT(vis)) lines.push(`<span><i class="nt-sw" style="background-color:${CSSV('--k-green')}"></i>Striped = not retested on that release yet, score carried over</span>`);
+  return keyHTML(false) + (lines.length
+    ? `<div><div class="keytitle">Reading the matrix</div><div class="legend-line">${lines.join('')}</div></div>` : '');
+}
+
+function mxCell(f, v){
+  const sc = f.scores[v.id];
+  if (sc == null) return `<td class="mx-cell empty" data-f="${f.id}" data-v="${v.id}">.</td>`;
+  const col = scoreColor(sc), txt = sc % 1 ? sc.toFixed(1) : sc, nt = isNT(f, v);
+  return `<td class="mx-cell has${nt ? ' nt' : ''}" data-f="${f.id}" data-v="${v.id}" style="background-color:${col};color:${cellInk(col)}">`
+       + (nt ? `<span class="num" style="background:${col}">${txt}</span>` : txt) + '</td>';
+}
+
 function drawMatrix(){
-  const vis = shown(), t = $('#tbl-matrix');
+  const vis = shown(), t = $('#tbl-matrix'), pr = chgPair(vis), CH = pr ? 1 : 0;
   let h = '<thead><tr><th></th><th class="mx-corner">Criterion</th>';
   /* phones show a short form in a narrow column: 10.69.25.2 -> 10.69, 12.3.x -> 12.3 */
   const shortV = s => { s = String(s).replace(/\.x$/, ''); const p = s.split('.');
                         return p.length > 3 ? p.slice(0, 2).join('.') : s; };
   vis.forEach(v => h += `<th class="mx-vhead"><div data-short="${esc(shortV(vname(v)))}">${esc(vname(v))}</div></th>`);
   if (state.target) h += '<th class="mx-vhead tgt"><div data-short="Tgt">Target</div></th>';
+  if (CH) h += `<th class="mx-vhead chg"><div data-short="\u0394">vs ${esc(vname(pr[0]))}</div></th>`;
   h += '</tr></thead>';
 
-  const NCOL = vis.length + 2 + (state.target ? 1 : 0);
+  const NCOL = vis.length + 2 + (state.target ? 1 : 0) + CH;
+  const row = f => {
+    let r = `<th class="mx-feat" data-f="${f.id}" scope="row">${esc(f.name)}</th>`;
+    vis.forEach(v => r += mxCell(f, v));
+    const cur = vis.length ? f.scores[vis[vis.length-1].id] : null;
+    if (state.target) r += `<td class="mx-tgt${f.thresh != null && cur != null && cur >= f.thresh ? ' met' : ''}">${f.thresh ?? '.'}</td>`;
+    if (CH){
+      const a = f.scores[pr[0].id], b = f.scores[pr[1].id], d = a != null && b != null ? b - a : 0;
+      r += `<td class="mx-chg${d > 0 ? ' up' : d < 0 ? ' down' : ''}">${chgTxt(d)}</td>`;
+    }
+    return r + '</tr>';
+  };
   C.forEach((c, ci) => {
     const fs = F.filter(f => f.cat === c.id).sort((a,b) => a.order - b.order);
     h += '<tbody>';
@@ -1391,15 +1490,7 @@ function drawMatrix(){
     fs.forEach((f, i) => {
       h += '<tr>';
       if (i === 0) h += `<td class="mx-rail" rowspan="${fs.length}"><div>${esc(c.rail)}</div></td>`;
-      h += `<th class="mx-feat" data-f="${f.id}" scope="row">${esc(f.name)}</th>`;
-      vis.forEach(v => {
-        const sc = f.scores[v.id], col = scoreColor(sc);
-        h += sc == null ? '<td class="mx-cell empty">.</td>'
-          : `<td class="mx-cell has" data-f="${f.id}" data-v="${v.id}" style="background:${col};color:${cellInk(col)}">${sc % 1 ? sc.toFixed(1) : sc}</td>`;
-      });
-      const cur = vis.length ? f.scores[vis[vis.length-1].id] : null;
-      if (state.target) h += `<td class="mx-tgt${f.thresh != null && cur != null && cur >= f.thresh ? ' met' : ''}">${f.thresh ?? '.'}</td>`;
-      h += '</tr>';
+      h += row(f);
     });
     h += '</tbody>';
   });
@@ -1411,27 +1502,27 @@ function drawMatrix(){
     gen.forEach((f, i) => {
       h += '<tr>';
       if (i === 0) h += `<td class="mx-rail" rowspan="${gen.length}"></td>`;
-      h += `<th class="mx-feat" data-f="${f.id}" scope="row">${esc(f.name)}</th>`;
-      vis.forEach(v => {
-        const sc = f.scores[v.id], col = scoreColor(sc);
-        h += sc == null ? '<td class="mx-cell empty">.</td>'
-          : `<td class="mx-cell has" data-f="${f.id}" data-v="${v.id}" style="background:${col};color:${cellInk(col)}">${sc % 1 ? sc.toFixed(1) : sc}</td>`;
-      });
-      const cur = vis.length ? f.scores[vis[vis.length-1].id] : null;
-      if (state.target) h += `<td class="mx-tgt${f.thresh != null && cur != null && cur >= f.thresh ? ' met' : ''}">${f.thresh ?? '.'}</td>`;
-      h += '</tr>';
+      h += row(f);
     });
     h += '</tbody>';
   }
 
-  h += `<tfoot><tr class="mx-gapfoot"><td colspan="${vis.length + 2 + (state.target?1:0)}"></td></tr><tr class="mx-avg">
+  h += `<tfoot><tr class="mx-gapfoot"><td colspan="${NCOL}"></td></tr><tr class="mx-avg">
         <td></td><th class="mx-feat" scope="row">Weighted average</th>`;
-  vis.forEach(v => { const sc = overall(v.id), col = scoreColor(sc);
-    h += `<td class="mx-cell${OVERALL_RING ? ' tot-ink' : ''}" style="background:${col};color:${totInk(col)}">${sc.toFixed(1)}</td>`; });
-  h += (state.target ? `<td class="mx-tgt">${T_ALL.toFixed(1)}</td>` : '') + '</tr></tfoot>';
+  /* a release with any untested score has a provisional average: stripe it too */
+  vis.forEach(v => { const sc = overall(v.id), col = scoreColor(sc), nt = !!(UNTESTED[v.id] && UNTESTED[v.id].size);
+    h += `<td class="mx-cell${OVERALL_RING ? ' tot-ink' : ''}${nt ? ' nt' : ''}" style="background-color:${col};color:${totInk(col)}">`
+       + (nt ? `<span class="num" style="background:${col}">${sc.toFixed(1)}</span>` : sc.toFixed(1)) + '</td>'; });
+  h += (state.target ? `<td class="mx-tgt">${T_ALL.toFixed(1)}</td>` : '');
+  if (CH){ const d = +overall(pr[1].id).toFixed(1) - +overall(pr[0].id).toFixed(1);
+    h += `<td class="mx-chg${d > 0 ? ' up' : d < 0 ? ' down' : ''}">${chgTxt(d)}</td>`; }
+  h += '</tr></tfoot>';
   t.innerHTML = h;
-  t.style.setProperty('--nc', vis.length + (state.target ? 1 : 0));   /* phone grid columns */
-  t.classList.toggle('mx-dense', vis.length + (state.target ? 1 : 0) >= 8);   /* only styled on phones */
+  const nc = vis.length + (state.target ? 1 : 0) + CH;
+  t.style.setProperty('--nc', nc);   /* phone grid columns */
+  t.classList.toggle('mx-dense', nc >= 8);   /* only styled on phones */
+  t.classList.toggle('marking', !!state.marking);
+  t.classList.toggle('editing', !!state.editing);
 
   /* centre each diagonal header over its own column */
   const cw = 64, font = '500 13.5px "IBM Plex Sans", sans-serif';
@@ -1442,6 +1533,7 @@ function drawMatrix(){
   const met = F.filter(f => f.thresh != null && f.scores[latest.id] >= f.thresh).length;
   $('#mx-thresh-note').textContent =
     `${met} of ${F.filter(f => f.thresh != null).length} criteria are at or above target on ${vname(latest)}.`;
+  $('#key-matrix').innerHTML = matrixKeyHTML();
 }
 $('#tbl-matrix').addEventListener('mousemove', ev => {
   const cell = ev.target.closest('.mx-cell.has'); if (!cell) return hideTip();
@@ -1453,12 +1545,15 @@ $('#tbl-matrix').addEventListener('mousemove', ev => {
     <div class="t-b">${esc(f.desc)}</div>
     <div class="t-r"><span>score<br><b>${s}</b></span>
       ${prev ? `<span>vs ${esc(vname(prev))}<br><b>${sign(s - f.scores[prev.id])}</b></span>` : ''}
-      ${f.thresh != null ? `<span>target<br><b>${f.thresh}</b></span>` : ''}</div>`);
+      ${f.thresh != null ? `<span>target<br><b>${f.thresh}</b></span>` : ''}</div>
+    ${isNT(f, V[vi]) ? `<div class="t-m">Not retested on ${esc(vname(V[vi]))} yet, score carried over</div>` : ''}`);
 });
 $('#tbl-matrix').addEventListener('mouseleave', hideTip);
 $('#tbl-matrix').addEventListener('click', ev => {
+  
   const r = ev.target.closest('[data-f]'); if (r) openDrawer(r.dataset.f);
 });
+
 
 /* \u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550
    5 \u00b7 WHAT'S LEFT \u2014 the one place a gradient earns its keep, because
@@ -1808,6 +1903,7 @@ $('#toggle-target').addEventListener('click', () => {
   render();
 });
 $('#preset-major').addEventListener('click', () => { state.versions = new Set(V.filter(v=>v.default).map(v=>v.id)); render(); });
+$('#preset-all').textContent = 'All ' + V.length;
 $('#preset-all').addEventListener('click',   () => { state.versions = new Set(V.map(v=>v.id)); render(); });
 
 function go(view){
@@ -1833,11 +1929,13 @@ function buildHeadline(){
   $('#ro-gapn').textContent = 'band ' + BAND[0].toFixed(1) + '-' + BAND[1].toFixed(1);
   $('#ro-since').textContent = sign(cur - overall(first.id));
   $('#ro-sincen').textContent = V.length + ' releases';
-  $('#span-range').textContent = fmtDate(first.t) + ' to ' + fmtDate(latest.t);
+  /* runs to the newest release, which can be later than the column it is scored in */
+  const lastRel = Math.max(latest.t, ...(DATA.releases || []).filter(r => r.public).map(r => day(r.date)));
+  $('#span-range').textContent = fmtDate(first.t) + ' to ' + fmtDate(lastRel);
   $('#span-nfeat').textContent = F.length;
   $('#foot-gen').textContent = 'Build ' + DATA.generated + '.' + (DATA.build || '')
     + ' \u00b7 ' + DATA.sourceRows + ' surveyed criteria';
-  $('#key-matrix').innerHTML = keyHTML(false);
+  $('#key-matrix').innerHTML = matrixKeyHTML();
 }
 function render(){
   $$('#version-chips [data-v]').forEach(b => b.setAttribute('aria-pressed', state.versions.has(b.dataset.v)));
@@ -2098,7 +2196,8 @@ function posterTimelineCanvas(){
   if (EH){
     const PY = T - EH + 12, PH = 64;
     ERAS.forEach(e => {
-      const a = Math.max(L, X(e.t0)), b = Math.min(R, X(e.t1 == null ? NOW : e.t1));
+      const a = Math.max(L, X(e.t0)),
+            b = Math.min(R, e.t1 == null ? Math.max(X(NOW), a + 120) : X(e.t1));
       if (b - a < 16) return;
       x.fillStyle = CSSV('--raised');
       x.beginPath(); x.roundRect(a + 4, PY, b - a - 8, PH, PH/2); x.fill();
@@ -2312,12 +2411,14 @@ function drawSummaryBlock(x, X0, Y0, vis, WIDTH, RH){
   if (TG){ x.font = `500 ${FS-2}px ${B_}`; x.fillStyle = CSSV('--thresh');
     x.fillText('Target', CX(vis.length) + CW/2, Y0 - 32); }
   let y = Y0 + 4;
-  const row = (label, get, tgt, big, ink) => {
+  const row = (label, get, tgt, big, ink, cid) => {
     x.textAlign = 'left'; LS(x,'2px');
     x.font = `700 ${big ? FS+7 : FS+2}px ${D_}`; x.fillStyle = big ? '#ffffff' : (ink || CSSV('--ink-2'));
     x.fillText(label.toUpperCase(), X0, y + RH*0.72); LS(x,'0px');
     vis.forEach((v,i) => { const sc = get(v.id), col = scoreColor(sc);
       x.fillStyle = col; x.fillRect(CX(i) + 1, y + 1, CW - 2, RH - 2);
+      if (avgNT(v.id, cid)) canvasStripe(x, CX(i) + 1, y + 1, CW - 2, RH - 2, col, sc.toFixed(1),
+                                         `${big ? 700 : 600} ${big ? FS+4 : FS}px ${M_}`);
       x.fillStyle = big ? totInk(col) : cellInk(col); x.textAlign = 'center';
       x.font = `${big ? 700 : 600} ${big ? FS+4 : FS}px ${M_}`;
       if (big) ringText(x, sc.toFixed(1), CX(i) + CW/2, y + RH*0.72, 4);
@@ -2329,12 +2430,12 @@ function drawSummaryBlock(x, X0, Y0, vis, WIDTH, RH){
     y += RH + 1;
   };
   C.forEach(cat => row(cat.short, vid => catScore(vid, cat.id), threshOf(f => f.cat === cat.id), false,
-                      state.cats.has(cat.id) ? cat.line : null));
+                      state.cats.has(cat.id) ? cat.line : null, cat.id));
   y += 10;
   x.strokeStyle = CSSV('--ink-2'); x.lineWidth = 3;
   x.beginPath(); x.moveTo(X0, y); x.lineTo(RIGHT, y); x.stroke();
   y += 12;
-  row('Overall', overall, T_ALL, true);
+  row('Overall', overall, T_ALL, true, null, null);
   x.textAlign = 'left';
   return y;
 }
@@ -2342,7 +2443,8 @@ function drawSummaryBlock(x, X0, Y0, vis, WIDTH, RH){
    sized so all of it lands inside the frame instead of overflowing it. */
 function posterMatrix(){
   const W = 1350, H = 2400, P = 48;
-  const vis = shown(), TG = state.target ? 1 : 0, nc = vis.length + TG;
+  const vis = shown(), TG = state.target ? 1 : 0, pr = chgPair(vis), CH = pr ? 1 : 0;
+  const nc = vis.length + TG + CH, NT = anyNT(vis);
   const RAILW = 40, GUT = 10;
   const avail = W - P*2 - RAILW - GUT;
   const CW = Math.max(58, Math.min(104, Math.floor((avail - 330)/Math.max(1,nc))));
@@ -2367,7 +2469,10 @@ function posterMatrix(){
 
   const X0 = P, RX = X0, NX = X0 + RAILW + GUT, CX = i => NX + NAME + i*CW;
   const RIGHT = NX + NAME + nc*CW;
-  if (state.watermark) watermark(x, P, P + 258, 104, .07);
+  /* sized to end before the first release column, so no header sits on top of it */
+  if (state.watermark){ x.font = `400 104px ${S_}`;
+    const ws = Math.min(104, 104 * (NAME - 24) / x.measureText('@EdgeCase411').width);
+    watermark(x, P, P + 258, ws, .07); }
   let y = P + 300;
 
   /* rotated release headers \u2014 version only; dates live in the summary view */
@@ -2380,6 +2485,25 @@ function posterMatrix(){
     x.translate(CX(vis.length) + diagOffset('Target', HF, CW, 45), y - 14); x.rotate(-45*Math.PI/180);
     x.font = HF; x.fillStyle = CSSV('--thresh');
     x.textAlign = 'left'; x.fillText('Target', 0, 0); x.restore(); }
+  if (CH){ const lb = 'vs ' + vname(pr[0]); x.save();
+    x.translate(CX(vis.length + TG) + diagOffset(lb, HF, CW, 45), y - 14); x.rotate(-45*Math.PI/180);
+    x.font = HF; x.fillStyle = CSSV('--ink-3');
+    x.textAlign = 'left'; x.fillText(lb, 0, 0); x.restore(); }
+  /* untested: light stripes, then a solid patch of the cell colour behind the number */
+  const stripe = (X, Y, w, h, col, txt, font) => {
+    x.save(); x.beginPath(); x.rect(X, Y, w, h); x.clip();
+    x.strokeStyle = 'rgba(10,13,19,.38)'; x.lineWidth = 2.6;
+    for (let k = -h; k < w + h; k += 9.5){ x.beginPath(); x.moveTo(X + k, Y + h); x.lineTo(X + k + h, Y); x.stroke(); }
+    x.restore();
+    if (!txt) return;
+    x.font = font; const tw = x.measureText(txt).width, ph = h*0.62;
+    x.fillStyle = col; rr(x, X + w/2 - tw/2 - 7, Y + (h - ph)/2, tw + 14, ph, 4); x.fill();
+  };
+  const chgCell = (f, Y) => { if (!CH) return;
+    const a = f.scores[pr[0].id], b = f.scores[pr[1].id], d = a != null && b != null ? b - a : 0, t = chgTxt(d);
+    if (!t) return;
+    x.fillStyle = d > 0 ? CSSV('--thresh') : CSSV('--k-red'); x.textAlign = 'center';
+    x.font = `600 ${FS}px ${M_}`; x.fillText(t, CX(vis.length + TG) + CW/2, Y + RH*0.71); };
 
   const KEYH = 250, TOTH = 78;
   const RH = Math.floor((H - P - KEYH - TOTH - y - (C.length+1)*10) / F.length);
@@ -2395,12 +2519,14 @@ function posterMatrix(){
       vis.forEach((v,i) => { const sc = f.scores[v.id];
         x.fillStyle = sc == null ? CSSV('--panel-2') : scoreColor(sc);
         x.fillRect(CX(i) + 0.75, y + 0.75, CW - 1.5, RH - 1.5);
-        if (sc != null){ x.fillStyle = cellInk(scoreColor(sc)); x.textAlign = 'center';
+        if (sc != null){ if (isNT(f, v)) stripe(CX(i) + 0.75, y + 0.75, CW - 1.5, RH - 1.5, scoreColor(sc), String(sc % 1 ? sc.toFixed(1) : sc), `500 ${FS}px ${M_}`);
+          x.fillStyle = cellInk(scoreColor(sc)); x.textAlign = 'center';
           x.font = `500 ${FS}px ${M_}`;
           x.fillText(sc % 1 ? sc.toFixed(1) : sc, CX(i) + CW/2, y + RH*0.71); } });
       if (TG){ x.fillStyle = CSSV('--panel-2'); x.fillRect(CX(vis.length) + 0.75, y + 0.75, CW - 1.5, RH - 1.5);
         if (f.thresh != null){ x.fillStyle = CSSV('--thresh'); x.textAlign = 'center';
           x.font = `500 ${FS}px ${M_}`; x.fillText(f.thresh, CX(vis.length) + CW/2, y + RH*0.71); } }
+      chgCell(f, y);
       y += RH;
     });
     /* vertical rail, the way the sheet groups them \u2014 no colour, just structure */
@@ -2426,12 +2552,14 @@ function posterMatrix(){
     vis.forEach((v,i2) => { const sc = f.scores[v.id];
       x.fillStyle = sc == null ? CSSV('--panel-2') : scoreColor(sc);
       x.fillRect(CX(i2) + 0.75, y + 0.75, CW - 1.5, RH - 1.5);
-      if (sc != null){ x.fillStyle = cellInk(scoreColor(sc)); x.textAlign = 'center';
+      if (sc != null){ if (isNT(f, v)) stripe(CX(i2) + 0.75, y + 0.75, CW - 1.5, RH - 1.5, scoreColor(sc), String(sc % 1 ? sc.toFixed(1) : sc), `500 ${FS}px ${M_}`);
+        x.fillStyle = cellInk(scoreColor(sc)); x.textAlign = 'center';
         x.font = `500 ${FS}px ${M_}`;
         x.fillText(sc % 1 ? sc.toFixed(1) : sc, CX(i2) + CW/2, y + RH*0.71); } });
     if (TG){ x.fillStyle = CSSV('--panel-2'); x.fillRect(CX(vis.length) + 0.75, y + 0.75, CW - 1.5, RH - 1.5);
       if (f.thresh != null){ x.fillStyle = CSSV('--thresh'); x.textAlign = 'center';
         x.font = `500 ${FS}px ${M_}`; x.fillText(f.thresh, CX(vis.length) + CW/2, y + RH*0.71); } }
+    chgCell(f, y);
     y += RH;
   });
 
@@ -2443,6 +2571,8 @@ function posterMatrix(){
   x.fillText('WEIGHTED AVERAGE', NX, y + 30); LS(x,'0px');
   vis.forEach((v,i) => { const sc = overall(v.id), col = scoreColor(sc);
     x.fillStyle = col; x.fillRect(CX(i) + 1.5, y + 2, CW - 3, 40);
+    if (UNTESTED[v.id] && UNTESTED[v.id].size)
+      stripe(CX(i) + 1.5, y + 2, CW - 3, 40, col, sc.toFixed(1), `700 ${Math.min(28, CW*0.29)}px ${M_}`);
     x.fillStyle = totInk(col); x.textAlign = 'center';
     x.font = `700 ${Math.min(28, CW*0.29)}px ${M_}`;
     ringText(x, sc.toFixed(1), CX(i) + CW/2, y + 31, 4); });
@@ -2450,8 +2580,27 @@ function posterMatrix(){
     x.fillStyle = CSSV('--thresh'); x.textAlign = 'center';
     x.font = `700 ${Math.min(28, CW*0.29)}px ${M_}`;
     x.fillText(T_ALL.toFixed(1), CX(vis.length) + CW/2, y + 31); }
+  if (CH){ const d = +overall(pr[1].id).toFixed(1) - +overall(pr[0].id).toFixed(1), t = chgTxt(d);
+    if (t){ x.fillStyle = d > 0 ? CSSV('--thresh') : CSSV('--k-red'); x.textAlign = 'center';
+      x.font = `700 ${Math.min(28, CW*0.29)}px ${M_}`; x.fillText(t, CX(vis.length + TG) + CW/2, y + 31); } }
 
   drawKey(x, NX, H - 252, 0.92);
+
+  /* reading the matrix: beside the survey key, laid out like it, one row per mark on the page */
+  if (CH || NT){
+    const sc = 0.92, SW = 76*sc, SH = 30*sc, STEP = 35*sc, LX = NX + 580, Y0 = H - 252;
+    LS(x,'3px'); x.font = `500 ${18*sc}px ${M_}`; x.fillStyle = CSSV('--ink-3');
+    x.textAlign = 'left'; x.fillText('READING THE MATRIX', LX, Y0); LS(x,'0px');
+    let ry = Y0 + 18*sc;
+    const label = t => { x.textAlign = 'left'; x.fillStyle = CSSV('--ink-2'); x.font = `400 ${21*sc}px ${B_}`;
+      x.fillText(t, LX + SW + 18*sc, ry + SH*0.71); ry += STEP; };
+    if (CH){ x.fillStyle = CSSV('--thresh'); x.font = `700 ${20*sc}px ${M_}`; x.textAlign = 'center';
+      x.fillText('+1', LX + SW/2, ry + SH*0.71);
+      label('Change since ' + vname(pr[0]) + ', only where a score moved'); }
+    if (NT){ const g = CSSV('--k-green'); x.fillStyle = g; rr(x, LX, ry, SW, SH, 4); x.fill();
+      stripe(LX, ry, SW, SH, g, '', '');
+      label('Striped = not retested yet, score carried over'); }
+  }
   return c;
 }
 function posterGap(){
